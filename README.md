@@ -52,6 +52,45 @@ Links that have no destination yet stay on the page. The navigation menus are no
 The Angular, Vue, Svelte and Blazor code samples and the look of the tooltips are not from Figma
 and need a review.
 
+## Contact Sales prototype (`/contact-sales.html`)
+
+Built from the Figma frame **V3: Contact Sales · light · form copy**: navigation, the intro with
+the form, "Why enterprise teams choose TinyMCE", FAQ and footer. "Contact Sales", "Talk to us"
+and "Talk to sales" on the homepage lead here; the logo leads back to the homepage.
+
+Two things differ from the Figma frame:
+
+- **Customer stories are added** between "Why enterprise teams choose TinyMCE" and the FAQ. It is
+  the same section as on the homepage (same markup and styles), and its "Talk to sales" links
+  scroll back to the form.
+- **The FAQ sits on white instead of the light tint**, so the backgrounds keep alternating now
+  that the stories are in between.
+
+What you can click or hover:
+
+| Where | What happens |
+| --- | --- |
+| Headline | The selection is dragged across "sales team" when the page opens. |
+| Form | Fields have hover and focus states. Submitting checks the required fields and the email format, with the browser's own messages under each field. A valid submit shows a confirmation with the first name; "Send another message" brings the form back. **Nothing is sent anywhere.** |
+| "Contact Sales" in the navigation, "Talk to sales" on the stories | Scroll to the form and put the cursor in the first field. |
+| Reason cards | Hover lifts the card and redraws its icon. |
+| Section headings | The last phrase is typed once when it scrolls into view. |
+| Customer stories | The figures count up when they scroll into view. |
+| FAQ | Click a question to open or close its answer. Several can be open at once. |
+
+Everything is in the HTML and visible without JavaScript, including every FAQ answer.
+
+| What | Where |
+| --- | --- |
+| Page content | `contact-sales.html` |
+| Form, FAQ and hover behaviour | `src/contact.js` |
+| Layout and states | `src/contact.css` (on top of `src/home.css` and `src/styles.css`) |
+| Shared by both full pages: scaled frame, sticky navigation, typed headings, counters | `src/common.js` |
+
+Not from Figma, so they need a review: the confirmation after submitting (its "Thanks, Jane."
+and "Send another message" wording included), the error state and its colour, and the focus and
+hover states of the fields.
+
 ## Run it
 
 ```bash

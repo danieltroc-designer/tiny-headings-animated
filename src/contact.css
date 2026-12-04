@@ -1,0 +1,545 @@
+/* Contact Sales prototype. Loaded after home.css, which supplies the navigation, buttons,
+   section headings, the customer stories and the footer. Sizes follow the Figma frame
+   "V3: Contact Sales · light · form copy". */
+
+:root {
+  --danger: #c4320a; /* not in the Figma file yet: used for the form's error state only */
+}
+
+:where(.home) h1 {
+  margin: 0;
+}
+
+/* ---------- Hero: intro + form ---------- */
+
+.c-hero {
+  --bleed: var(--tint);
+  padding: 80px 120px 112px;
+  display: flex;
+  align-items: flex-start;
+  gap: 64px;
+  background: var(--tint);
+  box-shadow: 0 0 0 100vmax var(--bleed);
+  clip-path: inset(0 -100vmax);
+}
+
+.c-intro {
+  flex: none;
+  width: 556px;
+  height: 694px;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+}
+
+.c-copy {
+  display: flex;
+  flex-direction: column;
+  gap: 24px;
+}
+
+.c-h1 {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 10px;
+  font-size: 64px;
+  line-height: 70px;
+  font-weight: 600;
+  letter-spacing: -0.025em;
+  white-space: nowrap;
+  color: var(--ink);
+}
+
+.c-h1-line {
+  display: flex;
+  align-items: center;
+  gap: 5px;
+}
+
+/* "sales team" sits in a text selection. --sel is how far the selection has been dragged, in
+   pixels from its left edge; without JavaScript it is simply complete. */
+.c-sel {
+  --sel: 9999px;
+  position: relative;
+  display: block;
+  padding: 2px 20px 6px 18px;
+  border-radius: 16px;
+}
+
+.c-sel::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  border-radius: 16px;
+  background: var(--cobalt-100);
+  clip-path: inset(0 max(0px, calc(100% - var(--sel))) 0 0 round 16px);
+}
+
+.c-sel-text {
+  position: relative;
+  display: block;
+  /* Letters turn cobalt as the selection passes over them. */
+  background: linear-gradient(90deg, var(--cobalt) calc(var(--sel) - 18px), var(--ink) calc(var(--sel) - 18px));
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+.c-caret {
+  position: relative;
+  flex: none;
+  width: 3px;
+  height: 64px;
+  border-radius: 2px;
+  background: var(--cobalt);
+}
+
+.c-caret.is-blinking {
+  animation: caret-blink 1.2s steps(1) infinite;
+}
+
+.c-flag {
+  position: absolute;
+  left: 0;
+  top: -6px;
+  color: var(--cobalt);
+  transform-origin: 0% 85%;
+}
+
+.c-lead {
+  width: 440px;
+  font-size: 18px;
+  line-height: 28px;
+  color: var(--muted);
+}
+
+.c-ask {
+  padding-top: 8px;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.c-ask-label {
+  font-size: 14px;
+  line-height: 20px;
+  font-weight: 500;
+  color: var(--muted);
+}
+
+.c-ask-list {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.c-ask-list li {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  font-size: 16px;
+  line-height: 24px;
+  color: var(--ink-2);
+}
+
+.c-ask-list svg {
+  flex: none;
+  color: var(--cobalt);
+}
+
+.c-badges {
+  height: 60px;
+  display: flex;
+  align-items: center;
+  gap: 24px;
+}
+
+.c-badges img {
+  display: block;
+}
+
+/* ---------- Form ---------- */
+
+.form-card {
+  position: relative;
+  flex: none;
+  width: 580px;
+  min-height: 694px;
+  padding: 40px;
+  display: flex;
+  flex-direction: column;
+  border-radius: 16px;
+  background: var(--white);
+  border: 1px solid var(--line);
+  box-shadow: 0 16px 40px rgb(0 8 79 / 0.08);
+  scroll-margin-top: 152px;
+}
+
+.form-body {
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+}
+
+.form-head {
+  padding-bottom: 4px;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.form-title {
+  font-size: 22px;
+  line-height: 30px;
+  font-weight: 600;
+  letter-spacing: -0.01em;
+  color: var(--ink);
+}
+
+.form-reply {
+  font-size: 15px;
+  line-height: 22px;
+  color: var(--muted);
+}
+
+.form-row {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 16px;
+}
+
+.field {
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.field label {
+  font-size: 14px;
+  line-height: 20px;
+  font-weight: 500;
+  color: var(--ink);
+}
+
+.field label span {
+  font-weight: 400;
+  color: var(--muted);
+}
+
+.field input,
+.field textarea {
+  width: 100%;
+  box-sizing: border-box;
+  margin: 0;
+  border: 1px solid var(--line);
+  border-radius: 10px;
+  background: var(--white);
+  font: inherit;
+  font-size: 15px;
+  line-height: 22px;
+  color: var(--ink);
+  transition:
+    border-color 0.18s,
+    box-shadow 0.18s,
+    background-color 0.18s;
+}
+
+.field input {
+  height: 46px;
+  padding: 0 14px;
+}
+
+.field textarea {
+  height: 112px;
+  padding: 12px 14px;
+  resize: none;
+}
+
+.field ::placeholder {
+  color: var(--ink-4);
+  opacity: 1;
+}
+
+.field input:hover,
+.field textarea:hover {
+  border-color: #99acf5;
+}
+
+.field input:focus,
+.field textarea:focus {
+  outline: 0;
+  border-color: var(--cobalt);
+  box-shadow: 0 0 0 3px var(--cobalt-50);
+}
+
+.field.has-error input,
+.field.has-error textarea {
+  border-color: var(--danger);
+}
+
+.field.has-error input:focus,
+.field.has-error textarea:focus {
+  box-shadow: 0 0 0 3px rgb(196 50 10 / 0.14);
+}
+
+.field-error {
+  margin-top: -2px;
+  font-size: 13px;
+  line-height: 18px;
+  color: var(--danger);
+}
+
+.form-foot {
+  padding-top: 4px;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 16px;
+}
+
+.form-privacy {
+  font-size: 13px;
+  line-height: 20px;
+  color: var(--muted);
+}
+
+.form-privacy a {
+  text-decoration: underline;
+  text-underline-offset: 2px;
+  transition: color 0.18s;
+}
+
+.form-privacy a:hover {
+  color: var(--cobalt);
+}
+
+/* Confirmation after a valid submit (not designed in Figma yet). */
+.form-done {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  text-align: center;
+}
+
+.form-done[hidden],
+.form-body[hidden] {
+  display: none;
+}
+
+.form-done-mark {
+  width: 56px;
+  height: 56px;
+  margin-bottom: 12px;
+  display: grid;
+  place-items: center;
+  border-radius: 50%;
+  background: var(--cobalt-50);
+  color: var(--cobalt);
+}
+
+/* The heading takes focus so screen readers announce it: no ring needed for that. */
+.form-done .form-title:focus {
+  outline: 0;
+}
+
+.form-done .link {
+  margin-top: 16px;
+}
+
+/* ---------- Sections ---------- */
+
+.sec--c {
+  padding: 112px 120px;
+}
+
+.sec--faq {
+  padding-bottom: 128px;
+}
+
+/* On this page the heading's last word keeps the ink colour: only the caret is cobalt. */
+.hl--plain {
+  color: var(--ink);
+}
+
+/* ---------- Why enterprise teams choose TinyMCE ---------- */
+
+.reasons {
+  width: 1200px;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 24px;
+}
+
+.reason {
+  min-height: 176px;
+  box-sizing: border-box;
+  padding: 24px;
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  border-radius: 16px;
+  background: var(--tint);
+  border: 1px solid var(--line);
+  transition:
+    border-color 0.2s,
+    background-color 0.2s,
+    box-shadow 0.25s var(--ease),
+    transform 0.25s var(--ease);
+}
+
+.reason:hover {
+  border-color: #99acf5;
+  background: var(--white);
+  box-shadow: 0 14px 32px -18px rgb(0 47 230 / 0.35);
+  transform: translateY(-2px);
+}
+
+.reason-icon {
+  flex: none;
+  color: var(--cobalt);
+}
+
+.reason-icon path {
+  stroke-dasharray: 1;
+}
+
+.reason .copy {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.reason h3 {
+  font-size: 20px;
+  line-height: 28px;
+  font-weight: 700;
+  color: var(--ink);
+}
+
+.reason p {
+  font-size: 16px;
+  line-height: 24px;
+  color: var(--ink-2);
+}
+
+/* ---------- FAQ ---------- */
+
+.faq {
+  width: 880px;
+  border-radius: 16px;
+  background: var(--white);
+  border: 1px solid var(--line);
+  overflow: hidden;
+}
+
+.faq-item {
+  padding: 26px 32px;
+  transition: background-color 0.2s;
+}
+
+.faq-item + .faq-item {
+  border-top: 1px solid var(--line);
+}
+
+.faq-item:has(.faq-q button:hover) {
+  background: var(--tint);
+}
+
+.faq-q button {
+  /* The whole row is the target, not only the text. */
+  width: calc(100% + 64px);
+  margin: -26px -32px;
+  padding: 26px 32px;
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 24px;
+  border-radius: 0;
+  text-align: left;
+  font-size: 19px;
+  line-height: 28px;
+  font-weight: 600;
+  letter-spacing: -0.01em;
+  color: var(--ink);
+  transition: color 0.18s;
+}
+
+.faq-q button:hover {
+  color: var(--cobalt);
+}
+
+.faq-q button:focus-visible {
+  outline-offset: -4px;
+  border-radius: 12px;
+}
+
+.faq-q span {
+  max-width: 770px;
+}
+
+/* Plus that turns into a minus when the answer is open. */
+.faq-icon {
+  position: relative;
+  flex: none;
+  width: 20px;
+  height: 20px;
+  margin-top: 4px;
+}
+
+.faq-icon::before,
+.faq-icon::after {
+  content: '';
+  position: absolute;
+  left: 3px;
+  top: 9px;
+  width: 14px;
+  height: 2px;
+  border-radius: 1px;
+  background: currentColor;
+  transition: transform 0.3s var(--ease);
+}
+
+.faq-icon::after {
+  transform: rotate(90deg);
+}
+
+.faq-item.is-open .faq-icon::after {
+  transform: rotate(0deg);
+}
+
+.faq-a {
+  position: relative;
+}
+
+.faq-a p {
+  max-width: 760px;
+  padding-top: 12px;
+  font-size: 16px;
+  line-height: 26px;
+  color: var(--ink-2);
+}
+
+/* Without JavaScript every answer is open. With it, only the open ones take up room. */
+.js .faq-a {
+  overflow: hidden;
+}
+
+.js .faq-item:not(.is-open) .faq-a {
+  height: 0;
+  visibility: hidden;
+}
+
+html:not(.js) .faq-icon::after {
+  transform: rotate(0deg);
+}
+
+/* ---------- Footer without the closing call to action ---------- */
+
+.closing--plain .footer {
+  padding-top: 56px;
+}

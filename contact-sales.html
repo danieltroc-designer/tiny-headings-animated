@@ -1,0 +1,286 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="robots" content="noindex" />
+    <title>TinyMCE Contact Sales prototype</title>
+    <link rel="icon" type="image/svg+xml" href="/assets/favicon.svg" />
+  </head>
+  <body class="home contact">
+    <!-- Shared icons. Every icon on the page is a <use> of one of these. -->
+    <svg width="0" height="0" style="position: absolute" aria-hidden="true">
+      <symbol id="i-arrow" viewBox="0 0 16 16" fill="none"><path d="M3.33 8h9.34M8 3.33 12.67 8 8 12.67" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" /></symbol>
+      <symbol id="i-chev" viewBox="0 0 12 12" fill="none"><path d="M3 4.5 6 7.5 9 4.5" stroke="currentColor" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round" /></symbol>
+      <symbol id="i-check" viewBox="0 0 16 16" fill="none"><path d="m3.5 8.5 3 3 6-7" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" /></symbol>
+      <symbol id="i-tick" viewBox="0 0 12 10" fill="none"><path d="m1 5 3.5 3.5L11 1" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" /></symbol>
+      <symbol id="i-flag" viewBox="0 0 17 17"><path fill="currentColor" d="M11.2347 0C14.1246 0.0163268 16.98 2.37143 16.98 5.80309C16.98 5.80309 16.9978 6.67505 17 7.72983V8.17071C16.9995 8.36937 16.9978 8.57075 16.9961 8.77105L16.9922 9.07042C16.9795 9.91294 16.9495 10.6973 16.8867 11.1055C16.4871 13.7273 14.4898 15.5392 11.7365 15.9985C9.25521 16.4742 7.7842 16.7496 7.30847 16.8416C7.10474 16.8835 6.20381 17 5.81301 17C2.78773 17 0.0427414 14.7794 0 11.1969V10.6085L0.000554162 10.5073V10.2863C0.00166596 9.90043 0.00277435 9.42745 0.00499455 8.94088L0.00666059 8.64749C0.011101 7.71732 0.0194276 6.78932 0.0344148 6.36262C0.136 3.74898 1.98006 1.63664 5.48995 0.960109L9.95965 0.108854C10.3677 0.033201 10.8184 0 11.2347 0Z" /></symbol>
+    </svg>
+
+    <!-- 1440 px design frame, 1:1 with the Figma frame "V3: Contact Sales · light · form copy".
+         Scaled down to fit narrower windows, centred on wider ones. -->
+    <div class="frame" id="frame">
+      <header class="topnav" id="topnav">
+        <div class="topnav-in">
+          <div class="topnav-left">
+            <a class="topnav-logo" href="/home.html" aria-label="Tiny home">
+              <svg width="86" height="28" viewBox="0 0 86 28" aria-hidden="true"><path d="M74.2272 6.433L77.0412 14.3561L77.7115 16.7729L78.5148 14.3561L81.3288 6.433H85.7501L78.3678 27.0603L73.5981 28L75.5669 22.4131L69.8059 6.433H74.2272ZM17.7101 0C22.2654 0.02625 26.7664 3.81237 26.7664 9.32925C26.7664 9.32925 26.7944 10.731 26.7979 12.4268V13.1355C26.797 13.4549 26.7944 13.7786 26.7917 14.1006L26.7856 14.5819C26.7655 15.9364 26.7183 17.1973 26.6194 17.8535C25.9894 22.0684 22.8411 24.9812 18.5011 25.7197C14.5899 26.4845 12.2711 26.9272 11.5212 27.0751C11.2001 27.1425 9.78 27.3298 9.164 27.3298C4.39525 27.3298 0.0683744 23.7598 0.000999451 18.0005V17.0546L0.00187445 16.8919V16.5366C0.00362445 15.9163 0.00537445 15.1559 0.00887445 14.3736L0.0114995 13.902C0.0184995 12.4066 0.0316245 10.9147 0.0552495 10.2287C0.215374 6.027 3.12212 2.63112 8.65475 1.5435L15.7003 0.175C16.3434 0.053375 17.0539 0 17.7101 0ZM39.9281 2.135V6.433H43.9479V10.3267H39.9281V17.0415C39.9281 18.3575 40.9195 18.9219 41.5364 18.9219C42.064 18.9219 42.5435 18.8624 43.0326 18.7276L43.2776 18.6533L44.2156 21.742C43.8131 22.0106 42.6082 22.6818 40.3306 22.6818C38.0521 22.6818 35.694 20.9361 35.6406 17.9821C35.603 16.1236 35.6004 13.7541 35.6345 10.8736L35.6406 10.3267H32.8275V6.433H35.6406V2.968L39.9281 2.135ZM20.8977 4.9L10.1807 6.979V11.1676L5.89412 11.9989V22.4438L16.6111 20.363V16.1753L20.8977 15.3431V4.9ZM62.7053 6.02962C66.4371 6.00338 69.2669 8.94775 69.399 12.6595L69.4043 12.8783V22.4131H65.1168V13.5494C65.1027 11.536 63.6424 9.91113 61.6334 9.92425C59.6839 9.93738 57.975 11.4406 57.8849 13.3682L57.8814 13.5503V22.414H53.5939V6.43213H57.4789L57.6276 8.2985C58.8727 6.92825 60.7076 6.04187 62.7044 6.02875L62.7053 6.02962ZM50.9146 6.43213V22.4131H46.6271V6.433H50.9146V6.43213ZM16.6111 9.91988V16.1753L10.1807 17.4239V11.1676L16.6111 9.91988ZM50.9137 0V4.17637L46.6262 5.00938V0.833L50.9137 0Z" fill="currentColor" /></svg>
+            </a>
+            <nav class="topnav-tabs" aria-label="Main">
+              <a class="topnav-tab" href="#">Products<svg width="12" height="12"><use href="#i-chev" /></svg></a>
+              <a class="topnav-tab" href="#">Developers<svg width="12" height="12"><use href="#i-chev" /></svg></a>
+              <a class="topnav-tab" href="#">Solutions<svg width="12" height="12"><use href="#i-chev" /></svg></a>
+              <a class="topnav-tab" href="#">Resources<svg width="12" height="12"><use href="#i-chev" /></svg></a>
+              <a class="topnav-tab" href="#">Pricing</a>
+            </nav>
+          </div>
+          <div class="topnav-cta">
+            <a class="link link--sm" href="#">Log In</a>
+            <div class="topnav-buttons">
+              <a class="button button--secondary button--md" href="#contact-form" aria-current="page">Contact Sales</a>
+              <a class="button button--primary button--md" href="#">Start for free</a>
+            </div>
+          </div>
+        </div>
+      </header>
+
+      <main id="top">
+        <!-- ============ Hero: intro + form ============ -->
+        <section class="c-hero">
+          <div class="c-intro">
+            <div class="c-copy">
+              <h1 class="c-h1">
+                <span class="c-h1-line">Talk to our</span>
+                <span class="c-h1-line c-h1-line--2"><span class="c-sel" id="c-sel"><span class="c-sel-text">sales team</span></span><span class="c-caret" id="c-caret" aria-hidden="true"><svg class="c-flag" width="17" height="17"><use href="#i-flag" /></svg></span></span>
+              </h1>
+              <p class="c-lead">Find the right package for your team and talk through pricing.</p>
+              <div class="c-ask">
+                <p class="c-ask-label">Ask us about</p>
+                <ul class="c-ask-list">
+                  <li><svg width="20" height="20" aria-hidden="true"><use href="#i-check" /></svg>Self-hosted and enterprise pricing</li>
+                  <li><svg width="20" height="20" aria-hidden="true"><use href="#i-check" /></svg>Security, compliance and data agreements</li>
+                  <li><svg width="20" height="20" aria-hidden="true"><use href="#i-check" /></svg>Licensing and custom contracts</li>
+                </ul>
+              </div>
+            </div>
+            <p class="c-badges">
+              <img src="/assets/badges/soc-grey.svg" width="60" height="56" alt="AICPA SOC 2 Type 2" />
+              <img src="/assets/badges/hipaa-grey.svg" width="91" height="48" alt="HIPAA" />
+              <img src="/assets/badges/gdpr-grey.svg" width="61" height="60" alt="GDPR" />
+            </p>
+          </div>
+
+          <!-- The form checks the required fields and shows a confirmation. Nothing is sent anywhere. -->
+          <form class="form-card" id="contact-form" novalidate>
+            <div class="form-body" id="form-body">
+              <div class="form-head">
+                <h2 class="form-title">Tell us about your project</h2>
+                <p class="form-reply">Our sales team replies within 24 to 48 business hours.</p>
+              </div>
+              <div class="form-row">
+                <div class="field">
+                  <label for="f-first">First name</label>
+                  <input id="f-first" name="first" type="text" placeholder="Jane" autocomplete="given-name" required />
+                </div>
+                <div class="field">
+                  <label for="f-last">Last name</label>
+                  <input id="f-last" name="last" type="text" placeholder="Doe" autocomplete="family-name" required />
+                </div>
+              </div>
+              <div class="field">
+                <label for="f-email">Work email</label>
+                <input id="f-email" name="email" type="email" placeholder="jane@company.com" autocomplete="email" required />
+              </div>
+              <div class="field">
+                <label for="f-company">Company</label>
+                <input id="f-company" name="company" type="text" placeholder="Company name" autocomplete="organization" required />
+              </div>
+              <div class="field">
+                <label for="f-project">What are you building? <span>(optional)</span></label>
+                <textarea id="f-project" name="project" placeholder="Your product, where the editor fits in, team size, timeline…"></textarea>
+              </div>
+              <div class="form-foot">
+                <button class="button button--primary button--lg" type="submit">Contact sales<svg width="16" height="16"><use href="#i-arrow" /></svg></button>
+                <p class="form-privacy">By submitting this form, you agree to our <a href="#">Privacy Policy</a>.</p>
+              </div>
+            </div>
+
+            <!-- Shown after a valid submit. This state is not designed in Figma yet. -->
+            <div class="form-done" id="form-done" role="status" hidden>
+              <span class="form-done-mark" aria-hidden="true"><svg width="28" height="28"><use href="#i-check" /></svg></span>
+              <h2 class="form-title" id="form-done-title">Thanks.</h2>
+              <p class="form-reply">Our sales team replies within 24 to 48 business hours.</p>
+              <button class="link link--sm" type="button" id="form-again">Send another message<svg width="16" height="16"><use href="#i-arrow" /></svg></button>
+            </div>
+          </form>
+        </section>
+
+        <!-- ============ Why enterprise teams choose TinyMCE ============ -->
+        <section class="sec sec--white sec--c" id="why">
+          <div class="sec-head">
+            <h2 class="h2"><span class="h2-line">Why enterprise teams choose <span class="hl hl--plain"><span class="hl-text">TinyMCE</span><span class="hl-caret" aria-hidden="true"><svg class="hl-flag" width="14" height="14"><use href="#i-flag" /></svg></span></span></span></h2>
+          </div>
+          <div class="reasons">
+            <article class="reason">
+              <svg class="reason-icon" width="24" height="24" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path pathLength="1" d="M7.5 7.5H7.51M7.5 16.5H7.51M6 4H18C19.1 4 20 4.9 20 6V9C20 10.1 19.1 11 18 11H6C4.9 11 4 10.1 4 9V6C4 4.9 4.9 4 6 4ZM6 13H18C19.1 13 20 13.9 20 15V18C20 19.1 19.1 20 18 20H6C4.9 20 4 19.1 4 18V15C4 13.9 4.9 13 6 13Z" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" /></svg>
+              <div class="copy">
+                <h3>Self-host everything</h3>
+                <p>Run the editor, document converters and your own AI models in your own environment. Nothing leaves your infrastructure.</p>
+              </div>
+            </article>
+            <article class="reason">
+              <svg class="reason-icon" width="24" height="24" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path pathLength="1" d="M9 11.6L11.2 13.8L15 9.8M12 3L19 6V11C19 15.5 16 19 12 21C8 19 5 15.5 5 11V6L12 3Z" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" /></svg>
+              <div class="copy">
+                <h3>Security and compliance</h3>
+                <p>SOC 2 Type 2 certified and GDPR compliant, with a setup that supports HIPAA.</p>
+              </div>
+            </article>
+            <article class="reason">
+              <svg class="reason-icon" width="24" height="24" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path pathLength="1" d="M19 8L14 3H7C5.9 3 5 3.9 5 5V19C5 20.1 5.9 21 7 21H17C18.1 21 19 20.1 19 19V8ZM14 3V8H19M9 14.6L11 16.6L15 12.6" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" /></svg>
+              <div class="copy">
+                <h3>A license that fits</h3>
+                <p>Every plan, free included, comes with a commercial license. Build what you want, with no attribution needed.</p>
+              </div>
+            </article>
+            <article class="reason">
+              <svg class="reason-icon" width="24" height="24" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path pathLength="1" d="M4 14V12C4 7.6 7.6 4 12 4C16.4 4 20 7.6 20 12V14M20 18.5C20 19.9 18.9 21 17.5 21H13.5M4 13.5H6C6.6 13.5 7 13.9 7 14.5V17.5C7 18.1 6.6 18.5 6 18.5H5C4.4 18.5 4 18.1 4 17.5V13.5ZM20 13.5H18C17.4 13.5 17 13.9 17 14.5V17.5C17 18.1 17.4 18.5 18 18.5H19C19.6 18.5 20 18.1 20 17.5V13.5Z" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" /></svg>
+              <div class="copy">
+                <h3>Support for your team</h3>
+                <p>A dedicated account manager and 24/7 support, so your team is never stuck.</p>
+              </div>
+            </article>
+          </div>
+        </section>
+
+        <!-- ============ Customer stories: the section added from the homepage ============ -->
+        <section class="sec sec--tint sec--stories" id="stories">
+          <div class="sec-head">
+            <h2 class="h2"><span class="h2-line">Take your content to the <span class="hl"><span class="hl-text">next level</span><span class="hl-caret" aria-hidden="true"><svg class="hl-flag" width="14" height="14"><use href="#i-flag" /></svg></span></span></span></h2>
+            <p class="sec-lead">The features teams add most often to make their editor, and their product, stand out.</p>
+          </div>
+          <div class="stories">
+            <article class="story">
+              <div class="story-top">
+                <p class="result"><strong class="result-num" data-count="260" data-suffix="+ hours">260+ hours</strong><span>saved in customer support every year</span></p>
+                <hr />
+                <blockquote>“Allowing our customers to copy and paste from Word has been the biggest lifesaver. After we enabled it, we went from one or two support tickets per day for this issue to zero.”</blockquote>
+              </div>
+              <div class="story-foot">
+                <p class="author"><span class="avatar" aria-hidden="true">TW</span><span class="who"><strong>Thomas Wong</strong><span>Product Manager, 360Factor Consulting / Oasis LMS</span></span></p>
+                <p class="story-link"><a class="link link--sm" href="#contact-form">Talk to sales<svg width="16" height="16"><use href="#i-arrow" /></svg></a><img src="/assets/logo-oasis-lms.svg" width="113" height="22" alt="Oasis LMS" /></p>
+              </div>
+            </article>
+            <article class="story">
+              <div class="story-top">
+                <p class="result"><strong class="result-num" data-count="40" data-prefix="$" data-suffix="K">$40K</strong><span>saved a year by switching to TinyMCE</span></p>
+                <hr />
+                <blockquote>“At first it seemed counterintuitive, but in the end we actually saved money by switching to TinyMCE’s premium full-featured editor.”</blockquote>
+              </div>
+              <div class="story-foot">
+                <p class="author"><span class="avatar" aria-hidden="true">SS</span><span class="who"><strong>Simon Steele</strong><span>Chief Executive Officer and Co-founder, MinuteMe</span></span></p>
+                <p class="story-link"><a class="link link--sm" href="#contact-form">Talk to sales<svg width="16" height="16"><use href="#i-arrow" /></svg></a><img src="/assets/logo-minuteme.svg" width="127" height="22" alt="MinuteMe" /></p>
+              </div>
+            </article>
+            <article class="story">
+              <div class="story-top">
+                <p class="result"><strong class="result-num" data-count="90" data-suffix="%">90%</strong><span>reduction in creation time</span></p>
+                <hr />
+                <blockquote>“One of my favorite things about Tiny is that they respond wicked fast. And I promise you, we’re not spending a million dollars a year to get that level of attention.”</blockquote>
+              </div>
+              <div class="story-foot">
+                <p class="author"><span class="avatar" aria-hidden="true">JW</span><span class="who"><strong>Justin Witz</strong><span>CTO and Co-Founder, Catapult</span></span></p>
+                <p class="story-link"><a class="link link--sm" href="#contact-form">Talk to sales<svg width="16" height="16"><use href="#i-arrow" /></svg></a><img class="logo-raster" src="/assets/logo-catapult@4x.png" width="107" height="22" alt="Catapult" /></p>
+              </div>
+            </article>
+          </div>
+        </section>
+
+        <!-- ============ FAQ ============ -->
+        <section class="sec sec--white sec--c sec--faq" id="faq">
+          <div class="sec-head">
+            <h2 class="h2"><span class="h2-line">FAQ</span></h2>
+          </div>
+          <div class="faq" id="faq-list">
+            <div class="faq-item is-open">
+              <h3 class="faq-q"><button type="button" id="faq-q-1" aria-expanded="true" aria-controls="faq-a-1"><span>Can I self-host TinyMCE?</span><i class="faq-icon" aria-hidden="true"></i></button></h3>
+              <div class="faq-a" id="faq-a-1" role="region" aria-labelledby="faq-q-1"><p>Yes. The plans on our pricing page are for Cloud. Self-hosted plans are available through our sales team, who reply within 24 to 48 business hours.</p></div>
+            </div>
+            <div class="faq-item">
+              <h3 class="faq-q"><button type="button" id="faq-q-2" aria-expanded="false" aria-controls="faq-a-2"><span>How is self-hosted or enterprise pricing worked out? Do we pay for each environment?</span><i class="faq-icon" aria-hidden="true"></i></button></h3>
+              <div class="faq-a" id="faq-a-2" role="region" aria-labelledby="faq-q-2"><p>Self-hosted and enterprise pricing is set with our sales team, based on how you use TinyMCE.</p></div>
+            </div>
+            <div class="faq-item">
+              <h3 class="faq-q"><button type="button" id="faq-q-3" aria-expanded="false" aria-controls="faq-a-3"><span>What happens if we go over our editor load limit?</span><i class="faq-icon" aria-hidden="true"></i></button></h3>
+              <div class="faq-a" id="faq-a-3" role="region" aria-labelledby="faq-q-3"><p>Each Cloud plan includes a monthly number of editor loads (the Free plan includes 1,000). Extra loads cost $40 per 1,000. On the Free plan, you’re only charged for extra loads if a credit card is on file. Self-hosted plans have no load limit.</p></div>
+            </div>
+            <div class="faq-item">
+              <h3 class="faq-q"><button type="button" id="faq-q-4" aria-expanded="false" aria-controls="faq-a-4"><span>Can we build TinyMCE and premium plugins into our own product?</span><i class="faq-icon" aria-hidden="true"></i></button></h3>
+              <div class="faq-a" id="faq-a-4" role="region" aria-labelledby="faq-q-4"><p>Yes, including SaaS products and products you ship to your customers, such as on-premise or air-gapped setups. Our sales team will find the right agreement for your setup.</p></div>
+            </div>
+            <div class="faq-item">
+              <h3 class="faq-q"><button type="button" id="faq-q-5" aria-expanded="false" aria-controls="faq-a-5"><span>Can you sign our contract or legal documents?</span><i class="faq-icon" aria-hidden="true"></i></button></h3>
+              <div class="faq-a" id="faq-a-5" role="region" aria-labelledby="faq-q-5"><p>Our online self-service plans are covered by the Cloud Services Subscription Agreement, so we can’t sign custom contracts for them. Enterprise plans through our sales team include contract support.</p></div>
+            </div>
+            <div class="faq-item">
+              <h3 class="faq-q"><button type="button" id="faq-q-6" aria-expanded="false" aria-controls="faq-a-6"><span>Do you meet our security and compliance needs, like a data processing agreement or a security review?</span><i class="faq-icon" aria-hidden="true"></i></button></h3>
+              <div class="faq-a" id="faq-a-6" role="region" aria-labelledby="faq-q-6"><p>You’ll find our security information in our Trust Center. A Data Processing Agreement is included in our cloud subscription terms as Schedule B. For a custom data agreement, talk to our sales team about a Sales-Assisted plan.</p></div>
+            </div>
+            <div class="faq-item">
+              <h3 class="faq-q"><button type="button" id="faq-q-7" aria-expanded="false" aria-controls="faq-a-7"><span>Can the AI features keep our data inside our own systems, or use our own AI model?</span><i class="faq-icon" aria-hidden="true"></i></button></h3>
+              <div class="faq-a" id="faq-a-7" role="region" aria-labelledby="faq-q-7"><p>Yes. With a self-hosted plan, you can bring your own AI model so your content stays in your environment. Talk to our sales team about Cloud and self-hosted AI pricing.</p></div>
+            </div>
+            <div class="faq-item">
+              <h3 class="faq-q"><button type="button" id="faq-q-8" aria-expanded="false" aria-controls="faq-a-8"><span>Which plan includes premium plugins like Comments?</span><i class="faq-icon" aria-hidden="true"></i></button></h3>
+              <div class="faq-a" id="faq-a-8" role="region" aria-labelledby="faq-q-8"><p>Comments is part of the Professional plan.</p></div>
+            </div>
+            <div class="faq-item">
+              <h3 class="faq-q"><button type="button" id="faq-q-9" aria-expanded="false" aria-controls="faq-a-9"><span>We’re on an old version. Can you help us upgrade?</span><i class="faq-icon" aria-hidden="true"></i></button></h3>
+              <div class="faq-a" id="faq-a-9" role="region" aria-labelledby="faq-q-9"><p>Yes. Our team can help you plan the move from older versions, such as TinyMCE 6 or 7, to the latest release, including your license key setup.</p></div>
+            </div>
+          </div>
+        </section>
+
+        <!-- ============ Footer ============ -->
+        <div class="closing closing--plain">
+          <footer class="footer">
+            <div class="footer-brand">
+              <img src="/assets/footer/logo.svg" width="136" height="37" alt="Tiny" />
+              <ul class="socials">
+                <li class="socials-gh"><a href="#" aria-label="Tiny on GitHub"><img src="/assets/footer/social-1.svg" width="20" height="20" alt="" /></a><span class="stars">30k</span></li>
+                <li><a href="#" aria-label="Tiny on Stack Overflow"><img src="/assets/footer/social-4.svg" width="20" height="20" alt="" /></a></li>
+                <li><a href="#" aria-label="Tiny on DEV"><img src="/assets/footer/social-2.svg" width="20" height="20" alt="" /></a></li>
+                <li><a href="#" aria-label="Tiny on LinkedIn"><img src="/assets/footer/social-3.svg" width="20" height="20" alt="" /></a></li>
+                <li><a href="#" aria-label="Tiny on X"><img src="/assets/footer/social-5.svg" width="20" height="20" alt="" /></a></li>
+                <li><a href="#" aria-label="Tiny on YouTube"><img src="/assets/footer/social-6.svg" width="20" height="20" alt="" /></a></li>
+              </ul>
+            </div>
+
+            <div class="footer-cols">
+              <div class="footer-col">
+                <div class="footer-group"><h3>Products</h3><ul><li><a href="#">TinyMCE</a></li><li><a href="#">TinyMCE AI</a></li><li><a href="#">Media Optimizer</a></li><li><a href="#">MoxieManager</a></li></ul></div>
+                <div class="footer-group"><h3>Pricing</h3><ul><li><a href="#">TinyMCE Pricing</a></li><li><a href="#">TinyMCE AI Pricing</a></li><li><a href="#">Media Optimizer Pricing</a></li><li><a href="#">MoxieManager Pricing</a></li></ul></div>
+              </div>
+              <div class="footer-col">
+                <div class="footer-group"><h3>Developers</h3><ul><li><a href="#">Documentation</a></li><li><a href="#">Get Started</a></li><li><a href="#">Integrations</a></li><li><a href="#">API Reference</a></li><li><a href="#">Configurations</a></li><li><a href="#">Migrating to TinyMCE</a></li><li><a href="#">Support</a></li></ul></div>
+              </div>
+              <div class="footer-col">
+                <div class="footer-group"><h3>Company</h3><ul><li><a href="#">About</a></li><li><a href="#">Customer Stories</a></li><li><a href="#">Careers<img src="/assets/footer/external.svg" width="12" height="12" alt="" /></a></li><li><a href="#">Partners</a></li><li><a href="#">News</a></li><li><a href="#">Contact Us</a></li><li><a href="#">Legal</a></li><li><a href="#">Security</a></li><li><a href="#">Trust Center</a></li><li><a href="#">Status Page<img src="/assets/footer/external.svg" width="12" height="12" alt="" /></a></li></ul></div>
+              </div>
+              <div class="footer-col">
+                <div class="footer-group"><h3>Resources</h3><ul><li><a href="#">Blog</a></li><li><a href="#">Events &amp; Webinars</a></li><li><a href="#">Case Studies</a></li><li><a href="#">White Papers and Reports</a></li></ul></div>
+                <div class="footer-group"><h3>Legal</h3><ul><li><a href="#">Terms</a></li><li><a href="#">Privacy</a></li><li><a href="#">Licenses</a></li></ul></div>
+              </div>
+            </div>
+
+            <div class="footer-legal">
+              <p>© Copyright 2026 Tiny Technologies Inc.<br />TinyMCE® and Tiny® are registered trademarks of Tiny Technologies, Inc.</p>
+              <p class="badges"><img src="/assets/footer/badge-hipaa.svg" width="86" height="56" alt="HIPAA compliant" /><img src="/assets/footer/badge-soc.svg" width="56" height="56" alt="AICPA SOC" /></p>
+            </div>
+          </footer>
+        </div>
+      </main>
+    </div>
+
+    <script type="module" src="/src/contact.js"></script>
+  </body>
+</html>
