@@ -1522,19 +1522,30 @@
   --bleed: var(--navy);
   position: relative;
   background: var(--navy);
-  overflow: hidden;
+  /* Clipped top and bottom only, so the glow can run past the frame on wide windows. */
   clip-path: inset(0 -100vmax);
 }
 
+/* The cobalt glow behind the closing headline. Drawn as a gradient instead of a blurred shape:
+   blur filters on a layer this large render as hard-edged tiles in Safari. It is wider than the
+   frame on purpose, so on wide windows it carries on to the window edges. */
 .closing-glow {
   position: absolute;
-  left: -380px;
-  top: -420px;
-  width: 2200px;
-  height: 900px;
-  border-radius: 50%;
-  background: var(--cobalt);
-  filter: blur(100px);
+  left: 50%;
+  top: -520px;
+  width: max(2400px, 180vw);
+  height: 1100px;
+  margin-left: calc(max(2400px, 180vw) / -2);
+  background: radial-gradient(
+    closest-side,
+    var(--cobalt) 0%,
+    var(--cobalt) 52%,
+    rgb(0 47 230 / 0.82) 62%,
+    rgb(0 47 230 / 0.5) 73%,
+    rgb(0 47 230 / 0.2) 85%,
+    rgb(0 47 230 / 0.05) 94%,
+    transparent 100%
+  );
   pointer-events: none;
 }
 
