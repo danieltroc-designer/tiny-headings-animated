@@ -25,6 +25,14 @@ export const VERSIONS = {
     words: ['governance.', 'security.', 'accessibility.', 'support.', 'self-hosting.'],
     lead: 'Embeddable rich text editor in minutes, 50+ plugins out of the box. Every paste comes out as clean HTML, with SOC&nbsp;2&nbsp;Type&nbsp;2, HIPAA and GDPR behind it.',
   },
+  // The full homepage prototype (home.html). Headline and rotating words from the shared
+  // "TinyMCE homepage, new messaging" canvas, artboard "V1, as edited".
+  home: {
+    line1: 'The rich text editor you ship in days.',
+    prefix: 'Enterprise-grade',
+    words: ['governance.', 'security.', 'compliance.', 'accessibility.', 'self-hosting.', 'support.', 'control.', 'localisation.'],
+    lead: 'Embeddable rich text editor in minutes, 70+ features ready to switch on. Every paste comes out as clean HTML, with SOC&nbsp;2&nbsp;Type&nbsp;2, HIPAA and GDPR behind it.',
+  },
 };
 
 /* ------------------------------------------------------------------

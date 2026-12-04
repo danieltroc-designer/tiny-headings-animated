@@ -12,6 +12,45 @@ V2 and V3 swapped places on 25 Nov 2026: the rotating headline used to be V2. Th
 The nav, hero, demo and customer logos are real. Everything below the logos is a
 placeholder: section heights and background colours match the design, content is blocked out.
 
+## Homepage prototype (`/home.html`)
+
+The whole homepage, built from the Figma frame **Home · copy from artifact (V1, as edited)**:
+navigation, hero, editor demo, customer logos, capabilities, Why TinyMCE, integrations,
+premium plugins, customer stories, closing call to action and footer. Open `/home.html`
+(with `npm run dev`: `http://localhost:5173/home.html`).
+
+Headline: **The rich text editor you ship in days. Enterprise-grade governance.** The last word
+rotates through governance, security, compliance, accessibility, self-hosting, support, control
+and localisation (the list from the "TinyMCE homepage, new messaging" canvas). Add
+`?start=style3` (or any other start option below) to the address to try another way of playing it.
+
+What you can click or hover:
+
+| Where | What happens |
+| --- | --- |
+| Editor demo tabs | Click, or use the arrow keys, to switch the demo. The white pill slides to the tab and the caption under the window changes. Newsletter is the designed one and its text is editable; Document Editor is a stand-in; Essentials and Help Desk are blocked out. |
+| Capability lists (20% / 80% panels) | Hover, focus or tap any item for a one-sentence explanation. Esc or a tap elsewhere closes it. |
+| Section headings | The cobalt phrase is typed once when it scrolls into view. |
+| "Fits your stack" card | The React, Angular, Vue, Svelte and Blazor chips switch the code sample. |
+| "Content your app can trust" card | On hover the Word markup is struck out and the clean tag steps forward. |
+| "Extend it through config" and "Runs inside your infrastructure" cards | On hover the plugin lines, or the three parts, light up in turn. |
+| Customer stories | The figures count up when they scroll into view. |
+| Closing headline | The white selection sweeps across "editor-of-choice". |
+| Cards, buttons, links, logos | Hover states. |
+
+Everything is in the HTML and visible without JavaScript; the script only adds behaviour on top.
+Links that have no destination yet stay on the page. The navigation menus are not built here.
+
+| What | Where |
+| --- | --- |
+| Page content | `home.html` |
+| Interactions, code samples for the framework chips | `src/home.js` |
+| Layout and hover states | `src/home.css` (on top of `src/styles.css`) |
+| Headline and rotating words | `VERSIONS.home` in `src/hero.js` |
+
+The Angular, Vue, Svelte and Blazor code samples and the look of the tooltips are not from Figma
+and need a review.
+
 ## Run it
 
 ```bash
@@ -19,7 +58,7 @@ npm install
 npm run dev
 ```
 
-`npm run build` writes the static site to `dist/`.
+`npm run build` writes the static site to `dist/` (both pages).
 
 ## Using the prototype
 

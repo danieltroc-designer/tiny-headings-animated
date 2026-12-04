@@ -1,0 +1,48 @@
+<svg width="48" height="48" viewBox="0 0 48 48" fill="none" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink">
+<g id="Homepage">
+<g id="Atoms">
+<g id="Row">
+<g id="Tech logos">
+<g id="Row_2">
+<g id="Tech logo / Angular">
+<g id="Image (Angular rich text editor)">
+<g id="Clip path group">
+<mask id="mask0_34591_2024" style="mask-type:luminance" maskUnits="userSpaceOnUse" x="7" y="7" width="34" height="35">
+<g id="clipPath1">
+<path id="Vector" d="M7.72 7.02979H40.6665V41.897H7.72V7.02979Z" fill="white"/>
+</g>
+</mask>
+<g mask="url(#mask0_34591_2024)">
+<g id="Group">
+<path id="Path" d="M40.5302 12.8201L39.3454 31.4243L28.0179 7.02979L40.5302 12.8201ZM32.6843 36.8762L24.1252 41.76L15.5659 36.8762L17.3067 32.6573H30.9435L32.6843 36.8762ZM24.1252 16.2895L28.6102 27.1934H19.64L24.1252 16.2895ZM8.89263 31.4243L7.72 12.8201L20.2323 7.02979L8.89263 31.4243Z" fill="url(#paint0_linear_34591_2024)"/>
+<path id="path1" d="M40.5302 12.8201L39.3454 31.4243L28.0179 7.02979L40.5302 12.8201ZM32.6843 36.8762L24.1252 41.76L15.5659 36.8762L17.3067 32.6573H30.9435L32.6843 36.8762ZM24.1252 16.2895L28.6102 27.1934H19.64L24.1252 16.2895ZM8.89263 31.4243L7.72 12.8201L20.2323 7.02979L8.89263 31.4243Z" fill="url(#paint1_linear_34591_2024)"/>
+</g>
+</g>
+</g>
+<rect id="Image-Layer" x="12.9" y="14.3799" width="0.74" height="0.74" fill="url(#pattern0_34591_2024)"/>
+</g>
+</g>
+</g>
+</g>
+</g>
+</g>
+</g>
+<defs>
+<pattern id="pattern0_34591_2024" patternContentUnits="objectBoundingBox" width="1" height="1">
+<use xlink:href="#image0_34591_2024"/>
+</pattern>
+<linearGradient id="paint0_linear_34591_2024" x1="14.9607" y1="38.6097" x2="41.0845" y2="26.1952" gradientUnits="userSpaceOnUse">
+<stop offset="1e-05" stop-color="#E40035"/>
+<stop offset="0.24" stop-color="#F60A48"/>
+<stop offset="0.352" stop-color="#F20755"/>
+<stop offset="0.494" stop-color="#DC087D"/>
+<stop offset="0.745" stop-color="#9717E7"/>
+<stop offset="1" stop-color="#6C00F5"/>
+</linearGradient>
+<linearGradient id="paint1_linear_34591_2024" x1="13.7811" y1="11.2174" x2="30.8773" y2="30.7194" gradientUnits="userSpaceOnUse">
+<stop offset="1e-05" stop-color="#FF31D9"/>
+<stop offset="1" stop-color="#FF5BE1" stop-opacity="0"/>
+</linearGradient>
+<image id="image0_34591_2024" data-name="Image-Layer.png" width="1" height="1" preserveAspectRatio="none" xlink:href="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAYAAAAfFcSJAAAAAXNSR0IArs4c6QAAAERlWElmTU0AKgAAAAgAAYdpAAQAAAABAAAAGgAAAAAAA6ABAAMAAAABAAEAAKACAAQAAAABAAAAAaADAAQAAAABAAAAAQAAAAD5Ip3+AAAADUlEQVQIHWP4z/CfEQAGAAIAHqx/twAAAABJRU5ErkJggg=="/>
+</defs>
+</svg>

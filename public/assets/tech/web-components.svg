@@ -1,0 +1,35 @@
+<svg width="51" height="48" viewBox="0 0 51 48" fill="none" xmlns="http://www.w3.org/2000/svg">
+<g id="Homepage">
+<g id="Atoms">
+<g id="Row">
+<g id="Tech logos">
+<g id="Row_2">
+<g id="Tech logo / Web Components">
+<g id="Image (Web components rich text editor)" clip-path="url(#clip0_34591_2024)">
+<path id="Vector" d="M46.148 20.8562L41.5562 28.5884L35.1171 20.7506L41.5562 13.124L46.148 20.8562Z" fill-rule="evenodd" clip-rule="evenodd" fill="#166DA5"/>
+<path id="Vector_2" d="M41.0536 29.9075L34.0604 21.542L29.8644 28.5616L36.3826 38.0883L41.0536 29.9075Z" fill-rule="evenodd" clip-rule="evenodd" fill="#8FDB69"/>
+<path id="Vector_3" d="M40.9744 11.7515L34.0604 20.1434L29.8644 13.1238L36.3826 3.70264L40.9744 11.7515Z" fill-rule="evenodd" clip-rule="evenodd" fill="#166DA5"/>
+<path id="Vector_4" opacity="0.95" d="M19.8893 11.7515H40.9746L36.3301 3.6499H24.5339L19.8893 11.7515ZM34.0606 20.1698H45.7248L41.5288 13.0974H29.8382" fill-rule="evenodd" clip-rule="evenodd" fill="url(#paint0_linear_34591_2024)"/>
+<path id="Vector_5" opacity="0.95" d="M41.053 29.9339H19.8621L24.5067 37.9827H36.382L41.053 29.9339ZM34.0597 21.5156H45.724L41.528 28.588H29.8374" fill-rule="evenodd" clip-rule="evenodd" fill="url(#paint1_linear_34591_2024)"/>
+<path id="Vector_6" d="M24.5075 37.9828L14.585 20.8295L24.6394 3.67627H13.7669L3.87079 20.8295L13.7669 37.9828H24.5075Z" fill-rule="evenodd" clip-rule="evenodd" fill="#010101"/>
+</g>
+</g>
+</g>
+</g>
+</g>
+</g>
+</g>
+<defs>
+<linearGradient id="paint0_linear_34591_2024" x1="19.8893" y1="11.9099" x2="45.7248" y2="11.9099" gradientUnits="userSpaceOnUse">
+<stop stop-color="#2A3B8F"/>
+<stop offset="1" stop-color="#29ABE2"/>
+</linearGradient>
+<linearGradient id="paint1_linear_34591_2024" x1="45.724" y1="29.7492" x2="19.8621" y2="29.7492" gradientUnits="userSpaceOnUse">
+<stop stop-color="#B4D44E"/>
+<stop offset="1" stop-color="#E7F716"/>
+</linearGradient>
+<clipPath id="clip0_34591_2024">
+<rect width="50.32" height="40.7" fill="white" transform="translate(0 3.6499)"/>
+</clipPath>
+</defs>
+</svg>

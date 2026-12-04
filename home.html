@@ -1,0 +1,567 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="robots" content="noindex" />
+    <title>TinyMCE homepage prototype</title>
+    <link rel="icon" type="image/svg+xml" href="/assets/favicon.svg" />
+  </head>
+  <body class="home">
+    <!-- Shared icons. Every icon on the page is a <use> of one of these. -->
+    <svg width="0" height="0" style="position: absolute" aria-hidden="true">
+      <symbol id="i-arrow" viewBox="0 0 16 16" fill="none"><path d="M3.33 8h9.34M8 3.33 12.67 8 8 12.67" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" /></symbol>
+      <symbol id="i-chev" viewBox="0 0 12 12" fill="none"><path d="M3 4.5 6 7.5 9 4.5" stroke="currentColor" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round" /></symbol>
+      <symbol id="i-check" viewBox="0 0 16 16" fill="none"><path d="m3.5 8.5 3 3 6-7" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" /></symbol>
+      <symbol id="i-tick" viewBox="0 0 12 10" fill="none"><path d="m1 5 3.5 3.5L11 1" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" /></symbol>
+      <symbol id="i-flag" viewBox="0 0 17 17"><path fill="currentColor" d="M11.2347 0C14.1246 0.0163268 16.98 2.37143 16.98 5.80309C16.98 5.80309 16.9978 6.67505 17 7.72983V8.17071C16.9995 8.36937 16.9978 8.57075 16.9961 8.77105L16.9922 9.07042C16.9795 9.91294 16.9495 10.6973 16.8867 11.1055C16.4871 13.7273 14.4898 15.5392 11.7365 15.9985C9.25521 16.4742 7.7842 16.7496 7.30847 16.8416C7.10474 16.8835 6.20381 17 5.81301 17C2.78773 17 0.0427414 14.7794 0 11.1969V10.6085L0.000554162 10.5073V10.2863C0.00166596 9.90043 0.00277435 9.42745 0.00499455 8.94088L0.00666059 8.64749C0.011101 7.71732 0.0194276 6.78932 0.0344148 6.36262C0.136 3.74898 1.98006 1.63664 5.48995 0.960109L9.95965 0.108854C10.3677 0.033201 10.8184 0 11.2347 0Z" /></symbol>
+    </svg>
+
+    <!-- 1440 px design frame, 1:1 with the Figma frame "Home · copy from artifact (V1, as edited)".
+         Scaled down to fit narrower windows, centred on wider ones. -->
+    <div class="frame" id="frame">
+      <header class="topnav" id="topnav">
+        <div class="topnav-in">
+          <div class="topnav-left">
+            <a class="topnav-logo" href="#top" aria-label="Tiny home">
+              <svg width="86" height="28" viewBox="0 0 86 28" aria-hidden="true"><path d="M74.2272 6.433L77.0412 14.3561L77.7115 16.7729L78.5148 14.3561L81.3288 6.433H85.7501L78.3678 27.0603L73.5981 28L75.5669 22.4131L69.8059 6.433H74.2272ZM17.7101 0C22.2654 0.02625 26.7664 3.81237 26.7664 9.32925C26.7664 9.32925 26.7944 10.731 26.7979 12.4268V13.1355C26.797 13.4549 26.7944 13.7786 26.7917 14.1006L26.7856 14.5819C26.7655 15.9364 26.7183 17.1973 26.6194 17.8535C25.9894 22.0684 22.8411 24.9812 18.5011 25.7197C14.5899 26.4845 12.2711 26.9272 11.5212 27.0751C11.2001 27.1425 9.78 27.3298 9.164 27.3298C4.39525 27.3298 0.0683744 23.7598 0.000999451 18.0005V17.0546L0.00187445 16.8919V16.5366C0.00362445 15.9163 0.00537445 15.1559 0.00887445 14.3736L0.0114995 13.902C0.0184995 12.4066 0.0316245 10.9147 0.0552495 10.2287C0.215374 6.027 3.12212 2.63112 8.65475 1.5435L15.7003 0.175C16.3434 0.053375 17.0539 0 17.7101 0ZM39.9281 2.135V6.433H43.9479V10.3267H39.9281V17.0415C39.9281 18.3575 40.9195 18.9219 41.5364 18.9219C42.064 18.9219 42.5435 18.8624 43.0326 18.7276L43.2776 18.6533L44.2156 21.742C43.8131 22.0106 42.6082 22.6818 40.3306 22.6818C38.0521 22.6818 35.694 20.9361 35.6406 17.9821C35.603 16.1236 35.6004 13.7541 35.6345 10.8736L35.6406 10.3267H32.8275V6.433H35.6406V2.968L39.9281 2.135ZM20.8977 4.9L10.1807 6.979V11.1676L5.89412 11.9989V22.4438L16.6111 20.363V16.1753L20.8977 15.3431V4.9ZM62.7053 6.02962C66.4371 6.00338 69.2669 8.94775 69.399 12.6595L69.4043 12.8783V22.4131H65.1168V13.5494C65.1027 11.536 63.6424 9.91113 61.6334 9.92425C59.6839 9.93738 57.975 11.4406 57.8849 13.3682L57.8814 13.5503V22.414H53.5939V6.43213H57.4789L57.6276 8.2985C58.8727 6.92825 60.7076 6.04187 62.7044 6.02875L62.7053 6.02962ZM50.9146 6.43213V22.4131H46.6271V6.433H50.9146V6.43213ZM16.6111 9.91988V16.1753L10.1807 17.4239V11.1676L16.6111 9.91988ZM50.9137 0V4.17637L46.6262 5.00938V0.833L50.9137 0Z" fill="currentColor" /></svg>
+            </a>
+            <nav class="topnav-tabs" aria-label="Main">
+              <a class="topnav-tab" href="#">Products<svg width="12" height="12"><use href="#i-chev" /></svg></a>
+              <a class="topnav-tab" href="#">Developers<svg width="12" height="12"><use href="#i-chev" /></svg></a>
+              <a class="topnav-tab" href="#">Solutions<svg width="12" height="12"><use href="#i-chev" /></svg></a>
+              <a class="topnav-tab" href="#">Resources<svg width="12" height="12"><use href="#i-chev" /></svg></a>
+              <a class="topnav-tab" href="#">Pricing</a>
+            </nav>
+          </div>
+          <div class="topnav-cta">
+            <a class="link link--sm" href="#">Log In</a>
+            <div class="topnav-buttons">
+              <a class="button button--secondary button--md" href="#">Contact Sales</a>
+              <a class="button button--primary button--md" href="#">Start for free</a>
+            </div>
+          </div>
+        </div>
+      </header>
+
+      <main id="top">
+        <!-- ============ Hero ============ -->
+        <section class="hero">
+          <div class="hero-content">
+            <!-- The headline is in the HTML, so it is on the page before (and without) JavaScript. src/hero.js redraws it and runs the word swap. -->
+            <h1 class="h1" id="h1">
+              <span class="h1-line h1-line--1">The rich text editor you ship in days.</span>
+              <span class="h1-line h1-line--2"><span class="h1-static">Enterprise-grade</span><span class="h1-fallback">governance.</span></span>
+            </h1>
+            <div class="sub">
+              <p class="lead" id="lead">Embeddable rich text editor in minutes, 70+ features ready to switch on. Every paste comes out as clean HTML, with SOC&nbsp;2&nbsp;Type&nbsp;2, HIPAA and GDPR behind it.</p>
+              <div class="ctas">
+                <a class="button button--primary button--lg" href="#">Start for free<svg width="16" height="16"><use href="#i-arrow" /></svg></a>
+                <a class="button button--secondary button--lg" href="#">Talk to us</a>
+              </div>
+            </div>
+          </div>
+
+          <div class="demo">
+            <div class="stage">
+              <div class="stage-glow stage-glow--a" aria-hidden="true"></div>
+              <div class="stage-glow stage-glow--b" aria-hidden="true"></div>
+              <div class="tabs" role="tablist" aria-label="Editor demos" id="demo-tabs">
+                <span class="tab-pill" aria-hidden="true"></span>
+                <button class="tab" type="button" role="tab" aria-selected="false" data-demo="essentials">Essentials</button>
+                <button class="tab" type="button" role="tab" aria-selected="false" data-demo="document">Document Editor</button>
+                <button class="tab tab--active" type="button" role="tab" aria-selected="true" data-demo="newsletter">Newsletter</button>
+                <button class="tab" type="button" role="tab" aria-selected="false" data-demo="helpdesk">Help Desk</button>
+              </div>
+              <div class="window">
+                <img class="window-toolbar" src="/assets/toolbar.svg" width="1200" height="43" alt="" />
+                <div class="window-rule"></div>
+                <div class="canvas" id="demo-canvas">
+                  <!-- Newsletter: the designed demo. The text can be edited. -->
+                  <article class="doc doc--mail" data-panel="newsletter" data-caption="Plugins in this demo: Templates · Merge Tags">
+                    <header class="mail-head">
+                      <img src="/assets/acme-newsletter@2x.png" width="286" height="34" alt="Acme Newsletter" />
+                      <span class="mail-date">October 2026</span>
+                    </header>
+                    <div class="mail-body" contenteditable="true" spellcheck="false" aria-label="Newsletter demo content, editable">
+                      <p>Hi <span class="mtag" contenteditable="false">{{First name}}</span>, your October update is here</p>
+                      <p>Start from a saved template, add merge tags, and send the same clean HTML to any email tool.</p>
+                      <div class="promo">
+                        <p class="promo-label">Exclusive offer</p>
+                        <p class="promo-title">Save 20% on your next order</p>
+                        <p class="promo-text">As a thank-you to our subscribers, here’s an exclusive discount just for you.</p>
+                        <p class="coupon"><span class="mtag mtag--code" contenteditable="false">{{coupon_code}}</span></p>
+                        <p class="promo-text">Valid until <span class="mtag" contenteditable="false">{{expiry_date}}</span>. One use per account.</p>
+                      </div>
+                      <h3 class="mail-h2">What’s new at Acme</h3>
+                      <p>We’ve shipped a major update to our platform this month, with performance improvements across the board and a handful of new features our customers have been asking for.</p>
+                      <h4 class="mail-h3">Faster than ever</h4>
+                      <p>Our infrastructure team reduced page load times by 40%. Whether you’re on mobile or desktop, things should feel noticeably snappier.</p>
+                    </div>
+                  </article>
+
+                  <!-- The other three demos are not designed yet. They are blocked out so the tabs can be tried. -->
+                  <article class="doc doc--page" data-panel="document" data-caption="Plugins in this demo: PowerPaste · Comments · Tables" hidden>
+                    <div class="page-body" contenteditable="true" spellcheck="false" aria-label="Document demo content, editable">
+                      <h3 class="page-title">Product brief: Q4 launch</h3>
+                      <p>Pasted straight from Word. The headings, table and comments came through, and the hidden styles did not.</p>
+                    </div>
+                    <div class="skel" aria-hidden="true"><i style="width: 92%"></i><i style="width: 97%"></i><i style="width: 64%"></i><b></b><i style="width: 88%"></i><i style="width: 42%"></i></div>
+                  </article>
+                  <article class="doc doc--page" data-panel="essentials" data-caption="" hidden>
+                    <div class="skel" aria-hidden="true"><i class="skel-title" style="width: 46%"></i><i style="width: 96%"></i><i style="width: 90%"></i><i style="width: 72%"></i><i class="skel-gap" style="width: 94%"></i><i style="width: 85%"></i><i style="width: 38%"></i></div>
+                    <p class="skel-note">Demo content for this tab is not designed yet.</p>
+                  </article>
+                  <article class="doc doc--page" data-panel="helpdesk" data-caption="" hidden>
+                    <div class="skel" aria-hidden="true"><i class="skel-title" style="width: 38%"></i><i style="width: 94%"></i><i style="width: 70%"></i><b></b><i style="width: 90%"></i><i style="width: 56%"></i></div>
+                    <p class="skel-note">Demo content for this tab is not designed yet.</p>
+                  </article>
+                </div>
+              </div>
+              <p class="stage-caption" id="demo-caption">Plugins in this demo: Templates · Merge Tags</p>
+            </div>
+          </div>
+
+          <div class="logos logos--home">
+            <h2 class="logos-title">Trusted by developers at the world’s leading companies</h2>
+            <div class="logo-rows">
+              <div class="logo-row">
+                <div class="logo-cell"><img src="/assets/logo-google.svg" width="91" height="30" alt="Google" /></div>
+                <div class="logo-cell"><img src="/assets/logo-microsoft.svg" width="117" height="25" alt="Microsoft" /></div>
+                <div class="logo-cell"><img src="/assets/logo-nasdaq.svg" width="103" height="30" alt="Nasdaq" /></div>
+                <div class="logo-cell"><img src="/assets/logo-jpmorgan.svg" width="127" height="26" alt="J.P. Morgan" /></div>
+                <div class="logo-cell"><img src="/assets/logo-intuit.svg" width="108" height="22" alt="Intuit" /></div>
+              </div>
+              <div class="logo-row">
+                <div class="logo-cell"><img src="/assets/logo-atlassian.svg" width="132" height="17" alt="Atlassian" /></div>
+                <div class="logo-cell"><img src="/assets/logo-shopify.svg" width="99" height="31" alt="Shopify" /></div>
+                <div class="logo-cell"><img src="/assets/logo-oasis-lms.svg" width="120" height="23" alt="Oasis LMS" /></div>
+                <div class="logo-cell"><img src="/assets/logo-minuteme.svg" width="127" height="22" alt="MinuteMe" /></div>
+                <div class="logo-cell"><img class="logo-raster" src="/assets/logo-catapult@4x.png" width="117" height="24" alt="Catapult" /></div>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- ============ Enterprise grade ============ -->
+        <section class="sec sec--white" id="enterprise-grade">
+          <div class="sec-head">
+            <h2 class="h2">
+              <span class="h2-line">Everything an enterprise rich text</span>
+              <span class="h2-line">editor has to <span class="hl"><span class="hl-text">get right.</span><span class="hl-caret" aria-hidden="true"><svg class="hl-flag" width="14" height="14"><use href="#i-flag" /></svg></span></span></span>
+            </h2>
+            <p class="sec-lead">A toolbar and an AI button are the easy 20%. The other 80% is what keeps an editor working in production. TinyMCE takes care of it, release after release.</p>
+          </div>
+
+          <div class="scale">
+            <div class="panel panel--core">
+              <p class="panel-label">Core capabilities <span class="chip">20%</span></p>
+              <div class="caps">
+                <div class="cap-group">
+                  <h3 class="cap-title">Polished core editing.</h3>
+                  <ul class="cap-list">
+                    <li><button class="cap" type="button" data-tip="The cursor and text selection behave the same way in every browser, including inside tables and nested content."><svg width="16" height="16"><use href="#i-check" /></svg>Selection &amp; caret</button></li>
+                    <li><button class="cap" type="button" data-tip="Users add, edit and remove links from the toolbar, a dialog or a keyboard shortcut."><svg width="16" height="16"><use href="#i-check" /></svg>Links</button></li>
+                    <li><button class="cap" type="button" data-tip="Bulleted, numbered and nested lists behave the same way in every browser."><svg width="16" height="16"><use href="#i-check" /></svg>Lists</button></li>
+                    <li><button class="cap" type="button" data-tip="Every change can be undone and redone step by step, including formatting and pasted content."><svg width="16" height="16"><use href="#i-check" /></svg>Undo</button></li>
+                    <li><button class="cap" type="button" data-tip="Users drop images straight into the editor and drag content to a new place."><svg width="16" height="16"><use href="#i-check" /></svg>Drag &amp; drop</button></li>
+                    <li><button class="cap" type="button" data-tip="Spelling is checked as users type, in many languages and against your own custom dictionaries."><svg width="16" height="16"><use href="#i-check" /></svg>Spell checking</button></li>
+                  </ul>
+                </div>
+              </div>
+            </div>
+
+            <div class="panel panel--ent">
+              <p class="panel-label">Enterprise-grade capabilities <span class="chip">80%</span></p>
+              <div class="caps">
+                <div class="cap-group">
+                  <h3 class="cap-title">Clean content in and out.</h3>
+                  <ul class="cap-list">
+                    <li><button class="cap" type="button" data-tip="PowerPaste brings in content from Word, Excel and Google Docs with the formatting intact and the hidden markup removed."><svg width="16" height="16"><use href="#i-check" /></svg>Paste from Word</button></li>
+                    <li><button class="cap" type="button" data-tip="Users build and resize tables and merge cells, and advanced tables add column sorting and row numbering."><svg width="16" height="16"><use href="#i-check" /></svg>Advanced Tables</button></li>
+                    <li><button class="cap" type="button" data-tip="Users insert, resize and caption images, and uploads go to the storage you choose."><svg width="16" height="16"><use href="#i-check" /></svg>Images &amp; uploads</button></li>
+                    <li><button class="cap" type="button" data-tip="The editor outputs structured, valid HTML that your app can store, style and pass to other systems."><svg width="16" height="16"><use href="#i-check" /></svg>Clean HTML</button></li>
+                    <li><button class="cap" type="button" data-tip="Unsafe code is stripped out of content before it reaches your app."><svg width="16" height="16"><use href="#i-check" /></svg>Sanitization</button></li>
+                  </ul>
+                </div>
+                <div class="cap-group">
+                  <h3 class="cap-title">Every change can be reviewed.</h3>
+                  <ul class="cap-list">
+                    <li><button class="cap" type="button" data-tip="AI changes appear as exact insertions and deletions, so a reviewer sees what the model touched."><svg width="16" height="16"><use href="#i-check" /></svg>Precise AI diffs</button></li>
+                    <li><button class="cap" type="button" data-tip="Changes are proposed as tracked suggestions that a reviewer accepts or rejects one by one."><svg width="16" height="16"><use href="#i-check" /></svg>Suggested edits</button></li>
+                    <li><button class="cap" type="button" data-tip="Reviewers discuss a passage in threaded comments attached to the content."><svg width="16" height="16"><use href="#i-check" /></svg>Comments</button></li>
+                    <li><button class="cap" type="button" data-tip="Users compare earlier versions of a document and restore the one they need."><svg width="16" height="16"><use href="#i-check" /></svg>Revision history</button></li>
+                  </ul>
+                </div>
+                <div class="cap-group">
+                  <h3 class="cap-title">Works for every user.</h3>
+                  <ul class="cap-list">
+                    <li><button class="cap" type="button" data-tip="The Accessibility Checker flags WCAG and Section 508 issues in the content and helps authors fix them."><svg width="16" height="16"><use href="#i-check" /></svg>Accessibility</button></li>
+                    <li><button class="cap" type="button" data-tip="The editor can be operated from the keyboard alone, with shortcuts for common actions."><svg width="16" height="16"><use href="#i-check" /></svg>Keyboard shortcuts</button></li>
+                    <li><button class="cap" type="button" data-tip="Typing, selection and autocorrect work with the on-screen keyboards on iOS and Android."><svg width="16" height="16"><use href="#i-check" /></svg>Mobile keyboards</button></li>
+                    <li><button class="cap" type="button" data-tip="The interface comes in 38 professionally translated languages and supports right-to-left scripts."><svg width="16" height="16"><use href="#i-check" /></svg>Languages &amp; RTL</button></li>
+                  </ul>
+                </div>
+                <div class="cap-group">
+                  <h3 class="cap-title">Maintenance is on us.</h3>
+                  <ul class="cap-list">
+                    <li><button class="cap" type="button" data-tip="We test against new browser versions and ship fixes, so a browser update does not break your editor."><svg width="16" height="16"><use href="#i-check" /></svg>Browser updates</button></li>
+                    <li><button class="cap" type="button" data-tip="Vulnerabilities are fixed and released on a published schedule."><svg width="16" height="16"><use href="#i-check" /></svg>Security patches</button></li>
+                    <li><button class="cap" type="button" data-tip="We keep the libraries inside the editor up to date, so you do not have to track them."><svg width="16" height="16"><use href="#i-check" /></svg>Dependencies</button></li>
+                    <li><button class="cap" type="button" data-tip="When a provider retires a model, we update the AI service so your AI features keep working."><svg width="16" height="16"><use href="#i-check" /></svg>Retired AI models</button></li>
+                    <li><button class="cap" type="button" data-tip="Official integrations for React, Angular, Vue and other frameworks are kept current with each release."><svg width="16" height="16"><use href="#i-check" /></svg>Framework integrations</button></li>
+                  </ul>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <p class="footnote"><span><strong>Shipped in days.</strong> Most of this turns on with configuration, not custom code.</span><a class="link link--lg" href="#why">See how it works<svg width="16" height="16"><use href="#i-arrow" /></svg></a></p>
+        </section>
+
+        <!-- ============ Why TinyMCE ============ -->
+        <section class="sec sec--tint" id="why">
+          <div class="sec-head">
+            <h2 class="h2"><span class="h2-line">Why <span class="hl"><span class="hl-text">TinyMCE?</span><span class="hl-caret" aria-hidden="true"><svg class="hl-flag" width="14" height="14"><use href="#i-flag" /></svg></span></span></span></h2>
+            <p class="sec-lead">In your product in days. Ready for everything that comes after, from security reviews to licensing.</p>
+          </div>
+
+          <div class="bento">
+            <div class="group group--devs">
+              <p class="group-label">TinyMCE for devs</p>
+              <div class="row row--devs">
+                <article class="card card--stack">
+                  <span class="glow glow--deep" aria-hidden="true"></span>
+                  <span class="glow glow--light" aria-hidden="true"></span>
+                  <div class="stack-visual">
+                    <div class="code" id="stack-code" aria-live="polite">
+                      <p class="code-file">App.jsx</p>
+                      <pre class="code-lines"><span class="cl">import { Editor } from <em>'@tinymce/tinymce-react'</em>;</span><span class="cl">const init = { plugins: <em>'powerpaste a11ychecker'</em> };</span><span class="cl"> </span><span class="cl">&lt;Editor apiKey=<em>"your-api-key"</em> init={init} /&gt;</span></pre>
+                    </div>
+                    <div class="fchips" id="stack-chips">
+                      <button class="fchip is-active" type="button" data-fw="react" aria-pressed="true">React</button>
+                      <button class="fchip" type="button" data-fw="angular" aria-pressed="false">Angular</button>
+                      <button class="fchip" type="button" data-fw="vue" aria-pressed="false">Vue</button>
+                      <button class="fchip" type="button" data-fw="svelte" aria-pressed="false">Svelte</button>
+                      <button class="fchip" type="button" data-fw="blazor" aria-pressed="false">Blazor</button>
+                      <span class="fchip fchip--static">12+ integrations</span>
+                      <span class="fchip fchip--static">400+ APIs</span>
+                    </div>
+                  </div>
+                  <div class="copy copy--on-dark">
+                    <h3>Fits your stack.</h3>
+                    <p>Official integrations for React, Angular, Vue, Svelte, Blazor and more, plus 400+ APIs. Or let an AI coding agent set it up with Tiny’s agent skill.</p>
+                  </div>
+                </article>
+
+                <div class="col">
+                  <article class="card card--side" id="card-paste">
+                    <div class="copy">
+                      <h3>Content your app can trust.</h3>
+                      <p>PowerPaste rebuilds content from Word, Excel and Google Docs as clean, structured HTML. Built-in sanitization stops unsafe code before it reaches your app.</p>
+                    </div>
+                    <div class="snip snip--paste" aria-hidden="true">
+                      <div class="snip-line snip-line--minus"><span>−</span><span class="snip-old">&lt;p class="MsoNormal"<br />style="mso-pagination:<br />widow-orphan"&gt;</span></div>
+                      <div class="snip-line snip-line--plus"><span>+</span><span>&lt;p&gt;</span></div>
+                    </div>
+                  </article>
+                  <article class="card card--side" id="card-config">
+                    <div class="copy">
+                      <h3>Extend it through config.</h3>
+                      <p>Switch on features like comments or PDF export with one line each. Need something custom? Build your own plugin with the same API.</p>
+                    </div>
+                    <div class="snip snip--config" aria-hidden="true">
+                      <span class="snip-row">plugins: [</span>
+                      <span class="snip-row snip-row--hl">&nbsp;&nbsp;'tinycomments',</span>
+                      <span class="snip-row snip-row--hl">&nbsp;&nbsp;'exportpdf'</span>
+                      <span class="snip-row">]</span>
+                    </div>
+                  </article>
+                </div>
+              </div>
+            </div>
+
+            <div class="group group--ent">
+              <p class="group-label">TinyMCE for enterprise</p>
+              <div class="row row--ent1">
+                <article class="card card--security">
+                  <span class="glow glow--navy" aria-hidden="true"></span>
+                  <div class="compliance">
+                    <img src="/assets/soc-seal.svg" width="60" height="60" alt="AICPA SOC" />
+                    <ul class="compliance-list">
+                      <li>SOC 2 Type 2</li>
+                      <li>VPAT 2.2</li>
+                      <li>GDPR</li>
+                      <li>HIPAA</li>
+                    </ul>
+                  </div>
+                  <div class="copy copy--on-dark">
+                    <h3>Ready for your security review.</h3>
+                    <p>SOC 2 Type 2 compliant, with the report available on request. A published VPAT is ready for procurement.</p>
+                    <a class="link link--sm link--white" href="#">See the Trust Center<svg width="16" height="16"><use href="#i-arrow" /></svg></a>
+                  </div>
+                </article>
+
+                <article class="card card--infra" id="card-infra">
+                  <div class="infra" aria-label="Your infrastructure: Editor, Backend services, AI models">
+                    <span class="infra-legend">Your infrastructure</span>
+                    <span class="infra-cell">Editor</span>
+                    <span class="infra-cell">Backend services</span>
+                    <span class="infra-cell">AI models</span>
+                  </div>
+                  <div class="copy">
+                    <h3>Runs inside your infrastructure.</h3>
+                    <p>Self-host the editor, premium plugins and backend services, and connect AI to your own models, so content does not have to leave your environment. Most of our enterprise customers run it this way. Tiny Cloud is there if you prefer not to host.</p>
+                  </div>
+                </article>
+              </div>
+
+              <div class="row row--ent2">
+                <article class="card card--list">
+                  <ul class="ticks">
+                    <li><svg width="12" height="10"><use href="#i-tick" /></svg>Revision History</li>
+                    <li><svg width="12" height="10"><use href="#i-tick" /></svg>Suggested Edits</li>
+                    <li><svg width="12" height="10"><use href="#i-tick" /></svg>Comments</li>
+                    <li><svg width="12" height="10"><use href="#i-tick" /></svg>AI edits labelled</li>
+                  </ul>
+                  <div class="copy">
+                    <h3>Every change accounted for.</h3>
+                    <p>Revision History, Suggested Edits and Comments show who changed what and when, including edits made by AI.</p>
+                  </div>
+                </article>
+                <article class="card card--list card--a11y">
+                  <ul class="ticks">
+                    <li><svg width="12" height="10"><use href="#i-tick" /></svg>WCAG 2.1</li>
+                    <li><svg width="12" height="10"><use href="#i-tick" /></svg>Section 508</li>
+                    <li><svg width="12" height="10"><use href="#i-tick" /></svg>Fixes suggested to authors</li>
+                  </ul>
+                  <div class="copy">
+                    <h3>Accessible content before it ships.</h3>
+                    <p>The Accessibility Checker finds WCAG 2.1 and Section 508 issues and helps authors fix them before content goes live.</p>
+                  </div>
+                </article>
+                <div class="col col--support">
+                  <article class="card card--support">
+                    <div class="copy">
+                      <h3>Support with an SLA.</h3>
+                      <p>Enterprise plans come with response-time SLAs and a dedicated account manager.</p>
+                    </div>
+                  </article>
+                  <a class="sales" href="#"><span>Talk to sales</span><span class="sales-arrow" aria-hidden="true">→</span></a>
+                </div>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- ============ Works with your stack ============ -->
+        <section class="sec sec--white" id="stack">
+          <div class="sec-head">
+            <h2 class="h2"><span class="h2-line">Works with <span class="hl"><span class="hl-text">your stack</span><span class="hl-caret" aria-hidden="true"><svg class="hl-flag" width="14" height="14"><use href="#i-flag" /></svg></span></span></span></h2>
+            <p class="sec-lead">Add the Tiny WYSIWYG editor to React, Angular, Vue, Blazor and more. If you know the logo, it works with your app.</p>
+          </div>
+          <div class="integrations">
+            <a class="integ" href="#"><img src="/assets/tech/angular.svg" width="48" height="48" alt="" /><span>Angular</span></a>
+            <a class="integ" href="#"><img src="/assets/tech/blazor.svg" width="48" height="48" alt="" /><span>Blazor</span></a>
+            <a class="integ" href="#"><img src="/assets/tech/react.svg" width="48" height="48" alt="" /><span>React</span></a>
+            <a class="integ" href="#"><img src="/assets/tech/rails.svg" width="56" height="48" alt="" /><span>Rails</span></a>
+            <a class="integ" href="#"><img src="/assets/tech/django.svg" width="48" height="48" alt="" /><span>Django</span></a>
+            <a class="integ" href="#"><img src="/assets/tech/jquery.svg" width="48" height="48" alt="" /><span>jQuery</span></a>
+            <a class="integ" href="#"><img src="/assets/tech/vue.svg" width="48" height="48" alt="" /><span>Vue</span></a>
+            <a class="integ" href="#"><img src="/assets/tech/svelte.svg" width="48" height="48" alt="" /><span>Svelte</span></a>
+            <a class="integ" href="#"><img src="/assets/tech/laravel.svg" width="48" height="49" alt="" /><span>Laravel</span></a>
+            <a class="integ" href="#"><img src="/assets/tech/node.svg" width="48" height="48" alt="" /><span>Node.js</span></a>
+            <a class="integ" href="#"><img src="/assets/tech/web-components.svg" width="51" height="48" alt="" /><span>Web Components</span></a>
+            <a class="integ integ--more" href="#"><span>+ more</span></a>
+          </div>
+        </section>
+
+        <!-- ============ Premium plugins ============ -->
+        <section class="sec sec--tint" id="plugins">
+          <div class="sec-head">
+            <h2 class="h2"><span class="h2-line">Don’t build what’s <span class="hl"><span class="hl-text">already built</span><span class="hl-caret" aria-hidden="true"><svg class="hl-flag" width="14" height="14"><use href="#i-flag" /></svg></span></span></span></h2>
+            <p class="sec-lead">Premium plugins for the features that take months to get right. Add each one through config when you need it.</p>
+          </div>
+          <div class="plugins">
+            <div class="plugin-row plugin-row--2">
+              <a class="plugin plugin--tinted" href="#">
+                <div class="plugin-top">
+                  <p class="plugin-name"><img src="/assets/icons/powerpaste.svg" width="24" height="24" alt="" />PowerPaste</p>
+                  <div class="copy"><h3>No need to write paste clean-up code.</h3><p>Content from Word, Excel and Google Docs comes in as clean, semantic HTML, with lists and tables intact.</p></div>
+                </div>
+                <div class="plugin-foot">
+                  <p class="tags"><span class="chip">Clean HTML</span></p>
+                  <span class="link link--sm">Explore PowerPaste<svg width="16" height="16"><use href="#i-arrow" /></svg></span>
+                </div>
+              </a>
+              <a class="plugin" href="#">
+                <div class="plugin-top">
+                  <p class="plugin-name"><img src="/assets/icons/revision-history.svg" width="24" height="24" alt="" />Revision History</p>
+                  <div class="copy"><h3>Version history, without building the diff UI.</h3><p>Users compare and restore versions in the editor, and you keep the revisions in your own storage.</p></div>
+                </div>
+                <div class="plugin-foot">
+                  <p class="tags"><span class="chip">Fast implementation</span></p>
+                  <span class="link link--sm">Explore Revision History<svg width="16" height="16"><use href="#i-arrow" /></svg></span>
+                </div>
+              </a>
+            </div>
+            <div class="plugin-row plugin-row--3">
+              <a class="plugin" href="#">
+                <div class="plugin-top">
+                  <p class="plugin-name"><img src="/assets/icons/comments.svg" width="24" height="24" alt="" />Comments</p>
+                  <div class="copy"><h3>Comments that work the way your team does.</h3><p>Threaded comments inside the content, saved to your own database through callbacks.</p></div>
+                </div>
+                <div class="plugin-foot">
+                  <p class="tags"><span class="chip">Fast implementation</span></p>
+                  <span class="link link--sm">Explore Comments<svg width="16" height="16"><use href="#i-arrow" /></svg></span>
+                </div>
+              </a>
+              <a class="plugin" href="#">
+                <div class="plugin-top">
+                  <p class="plugin-name"><img src="/assets/icons/document-converters.svg" width="24" height="24" alt="" />Document Converters</p>
+                  <div class="copy"><h3>Word and PDF, without a conversion pipeline.</h3><p>Import Word files as clean HTML, and export to Word or PDF with the layout intact.</p></div>
+                </div>
+                <div class="plugin-foot">
+                  <p class="tags"><span class="chip">Clean HTML</span><span class="chip">Fast implementation</span></p>
+                  <span class="link link--sm">Explore Document Converters<svg width="16" height="16"><use href="#i-arrow" /></svg></span>
+                </div>
+              </a>
+              <a class="plugin" href="#">
+                <div class="plugin-top">
+                  <p class="plugin-name"><img src="/assets/icons/media-optimizer.svg" width="24" height="24" alt="" />Media Optimizer</p>
+                  <div class="copy"><h3>Fast-loading media, with no extra work.</h3><p>Add image, video and file to the editor through config, with optimization handled for you.</p></div>
+                </div>
+                <div class="plugin-foot">
+                  <p class="tags"><span class="chip">Fast implementation</span></p>
+                  <span class="link link--sm">Explore Media Optimizer<svg width="16" height="16"><use href="#i-arrow" /></svg></span>
+                </div>
+              </a>
+            </div>
+            <div class="plugin-row plugin-row--2">
+              <a class="plugin" href="#">
+                <div class="plugin-top">
+                  <p class="plugin-name"><img src="/assets/icons/tinymce-ai.svg" width="24" height="24" alt="" />TinyMCE AI</p>
+                  <div class="copy"><h3>Enterprise AI in your editor, without building it.</h3><p>Chat, Quick Actions and AI Review come built in and connect to the model you choose, on Tiny Cloud or self-hosted with your own keys. AI stays off until you add it to your config.</p></div>
+                </div>
+                <div class="plugin-foot">
+                  <span class="link link--sm">Explore TinyMCE AI<svg width="16" height="16"><use href="#i-arrow" /></svg></span>
+                </div>
+              </a>
+              <a class="plugin" href="#">
+                <div class="plugin-top">
+                  <p class="plugin-name"><img src="/assets/icons/ai-review.svg" width="24" height="24" alt="" />AI Review and Quick Actions</p>
+                  <div class="copy"><h3>AI review and translation, with a person approving.</h3><p>AI Review proofreads, checks tone or runs a review you define, and translation is a quick action. Each result arrives as a change your users accept or reject.</p></div>
+                </div>
+                <div class="plugin-foot">
+                  <span class="link link--sm">Explore TinyMCE AI<svg width="16" height="16"><use href="#i-arrow" /></svg></span>
+                </div>
+              </a>
+            </div>
+          </div>
+        </section>
+
+        <!-- ============ Testimonials ============ -->
+        <section class="sec sec--white sec--stories" id="stories">
+          <div class="sec-head">
+            <h2 class="h2"><span class="h2-line">Take your content to the <span class="hl"><span class="hl-text">next level</span><span class="hl-caret" aria-hidden="true"><svg class="hl-flag" width="14" height="14"><use href="#i-flag" /></svg></span></span></span></h2>
+            <p class="sec-lead">The features teams add most often to make their editor, and their product, stand out.</p>
+          </div>
+          <div class="stories">
+            <article class="story">
+              <div class="story-top">
+                <p class="result"><strong class="result-num" data-count="260" data-suffix="+ hours">260+ hours</strong><span>saved in customer support every year</span></p>
+                <hr />
+                <blockquote>“Allowing our customers to copy and paste from Word has been the biggest lifesaver. After we enabled it, we went from one or two support tickets per day for this issue to zero.”</blockquote>
+              </div>
+              <div class="story-foot">
+                <p class="author"><span class="avatar" aria-hidden="true">TW</span><span class="who"><strong>Thomas Wong</strong><span>Product Manager, 360Factor Consulting / Oasis LMS</span></span></p>
+                <p class="story-link"><a class="link link--sm" href="#">Talk to sales<svg width="16" height="16"><use href="#i-arrow" /></svg></a><img src="/assets/logo-oasis-lms.svg" width="113" height="22" alt="Oasis LMS" /></p>
+              </div>
+            </article>
+            <article class="story">
+              <div class="story-top">
+                <p class="result"><strong class="result-num" data-count="40" data-prefix="$" data-suffix="K">$40K</strong><span>saved a year by switching to TinyMCE</span></p>
+                <hr />
+                <blockquote>“At first it seemed counterintuitive, but in the end we actually saved money by switching to TinyMCE’s premium full-featured editor.”</blockquote>
+              </div>
+              <div class="story-foot">
+                <p class="author"><span class="avatar" aria-hidden="true">SS</span><span class="who"><strong>Simon Steele</strong><span>Chief Executive Officer and Co-founder, MinuteMe</span></span></p>
+                <p class="story-link"><a class="link link--sm" href="#">Talk to sales<svg width="16" height="16"><use href="#i-arrow" /></svg></a><img src="/assets/logo-minuteme.svg" width="127" height="22" alt="MinuteMe" /></p>
+              </div>
+            </article>
+            <article class="story">
+              <div class="story-top">
+                <p class="result"><strong class="result-num" data-count="90" data-suffix="%">90%</strong><span>reduction in creation time</span></p>
+                <hr />
+                <blockquote>“One of my favorite things about Tiny is that they respond wicked fast. And I promise you, we’re not spending a million dollars a year to get that level of attention.”</blockquote>
+              </div>
+              <div class="story-foot">
+                <p class="author"><span class="avatar" aria-hidden="true">JW</span><span class="who"><strong>Justin Witz</strong><span>CTO and Co-Founder, Catapult</span></span></p>
+                <p class="story-link"><a class="link link--sm" href="#">Talk to sales<svg width="16" height="16"><use href="#i-arrow" /></svg></a><img class="logo-raster" src="/assets/logo-catapult@4x.png" width="107" height="22" alt="Catapult" /></p>
+              </div>
+            </article>
+          </div>
+        </section>
+
+        <!-- ============ Closing CTA + footer ============ -->
+        <div class="closing">
+          <span class="closing-glow" aria-hidden="true"></span>
+          <section class="cta" id="cta">
+            <h2 class="cta-title">
+              <span class="h2-line">TinyMCE: The developers’</span>
+              <span class="h2-line">WYSIWYG <span class="cta-sel" id="cta-sel"><span class="cta-sel-text">editor-of-choice</span></span><span class="hl-caret hl-caret--white" aria-hidden="true"><svg class="hl-flag" width="14" height="14"><use href="#i-flag" /></svg></span></span>
+            </h2>
+            <div class="ctas">
+              <a class="button button--secondary button--lg" href="#">Get TinyMCE FREE<svg width="16" height="16"><use href="#i-arrow" /></svg></a>
+              <a class="button button--ghost button--lg" href="#">See Pricing</a>
+            </div>
+          </section>
+
+          <hr class="closing-rule" />
+
+          <footer class="footer">
+            <div class="footer-brand">
+              <img src="/assets/footer/logo.svg" width="136" height="37" alt="Tiny" />
+              <ul class="socials">
+                <li class="socials-gh"><a href="#" aria-label="Tiny on GitHub"><img src="/assets/footer/social-1.svg" width="20" height="20" alt="" /></a><span class="stars">30k</span></li>
+                <li><a href="#" aria-label="Tiny on DEV"><img src="/assets/footer/social-2.svg" width="20" height="20" alt="" /></a></li>
+                <li><a href="#" aria-label="Tiny on LinkedIn"><img src="/assets/footer/social-3.svg" width="20" height="20" alt="" /></a></li>
+                <li><a href="#" aria-label="Tiny on Stack Overflow"><img src="/assets/footer/social-4.svg" width="20" height="20" alt="" /></a></li>
+                <li><a href="#" aria-label="Tiny on X"><img src="/assets/footer/social-5.svg" width="20" height="20" alt="" /></a></li>
+                <li><a href="#" aria-label="Tiny on YouTube"><img src="/assets/footer/social-6.svg" width="20" height="20" alt="" /></a></li>
+              </ul>
+            </div>
+
+            <div class="footer-cols">
+              <div class="footer-col">
+                <div class="footer-group"><h3>Products</h3><ul><li><a href="#">TinyMCE</a></li><li><a href="#">TinyMCE AI</a></li><li><a href="#">Media Optimizer</a></li><li><a href="#">MoxieManager</a></li></ul></div>
+                <div class="footer-group"><h3>Pricing</h3><ul><li><a href="#">TinyMCE Pricing</a></li><li><a href="#">TinyMCE AI Pricing</a></li><li><a href="#">Media Optimizer Pricing</a></li><li><a href="#">MoxieManager Pricing</a></li></ul></div>
+              </div>
+              <div class="footer-col">
+                <div class="footer-group"><h3>Developers</h3><ul><li><a href="#">Documentation</a></li><li><a href="#">Get Started</a></li><li><a href="#">Integrations</a></li><li><a href="#">API Reference</a></li><li><a href="#">Configurations</a></li><li><a href="#">Migrating to TinyMCE</a></li><li><a href="#">Support</a></li></ul></div>
+              </div>
+              <div class="footer-col">
+                <div class="footer-group"><h3>Company</h3><ul><li><a href="#">About</a></li><li><a href="#">Customer Stories</a></li><li><a href="#">Careers<img src="/assets/footer/external.svg" width="12" height="12" alt="" /></a></li><li><a href="#">Partners</a></li><li><a href="#">News</a></li><li><a href="#">Contact Us</a></li><li><a href="#">Legal</a></li><li><a href="#">Security</a></li><li><a href="#">Trust Center</a></li><li><a href="#">Status Page<img src="/assets/footer/external.svg" width="12" height="12" alt="" /></a></li></ul></div>
+              </div>
+              <div class="footer-col">
+                <div class="footer-group"><h3>Resources</h3><ul><li><a href="#">Blog</a></li><li><a href="#">Events &amp; Webinars</a></li><li><a href="#">Case Studies</a></li><li><a href="#">White Papers and Reports</a></li></ul></div>
+                <div class="footer-group"><h3>Legal</h3><ul><li><a href="#">Terms</a></li><li><a href="#">Privacy</a></li><li><a href="#">Licenses</a></li></ul></div>
+              </div>
+            </div>
+
+            <div class="footer-legal">
+              <p>© Copyright 2026 Tiny Technologies Inc.<br />TinyMCE® and Tiny® are registered trademarks of Tiny Technologies, Inc.</p>
+              <p class="badges"><img src="/assets/footer/badge-hipaa.svg" width="86" height="56" alt="HIPAA compliant" /><img src="/assets/footer/badge-soc.svg" width="56" height="56" alt="AICPA SOC" /></p>
+            </div>
+          </footer>
+        </div>
+      </main>
+
+      <!-- One tooltip, moved to whichever capability is hovered, focused or tapped. -->
+      <div class="tip" id="tip" role="tooltip" hidden><span class="tip-text"></span><i class="tip-arrow" aria-hidden="true"></i></div>
+    </div>
+
+    <span class="measure" id="measure" aria-hidden="true"></span>
+    <script type="module" src="/src/home.js"></script>
+  </body>
+</html>
