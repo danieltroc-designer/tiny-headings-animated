@@ -1252,24 +1252,28 @@
 
 .compliance {
   position: relative;
+  height: 60px;
   display: flex;
   align-items: center;
-  gap: 20px;
+  gap: 24px;
 }
 
-.compliance-list {
+.compliance li {
   display: flex;
   align-items: center;
+}
+
+.compliance img {
+  display: block;
+}
+
+.compliance-vpat {
+  gap: 12px;
+  margin-left: -4px; /* 20 px after the three seals, as in Figma */
   font-size: 15px;
   line-height: 20px;
   font-weight: 600;
   color: var(--white);
-}
-
-.compliance-list li + li {
-  margin-left: 16px;
-  padding-left: 16px;
-  border-left: 1px solid rgb(255 255 255 / 0.3);
 }
 
 /* Your infrastructure */
