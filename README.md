@@ -29,7 +29,8 @@ What you can click or hover:
 | Where | What happens |
 | --- | --- |
 | Editor demo tabs | Click, or use the arrow keys, to switch the demo. The white pill slides to the tab and the caption under the window changes. Newsletter is the designed one and its text is editable; Document Editor is a stand-in; Essentials and Help Desk are blocked out. |
-| Capability lists (20% / 80% panels) | Hover, focus or tap any item for a one-sentence explanation. Esc or a tap elsewhere closes it. |
+| 20 / 80 switch (floating on the right edge) | Switches the capabilities block between two versions: **Rows** (the default; one block of five equal rows where the white row is the 20% and the four tinted rows are the 80%, Option D in Figma) and **Panels** (two panels side by side). `V` switches too, the choice is remembered in the browser, and `?scale=panels` or `?scale=rows` in the address opens a specific one. |
+| Capability lists (both versions) | Hover, focus or tap any item for a one-sentence explanation. Esc or a tap elsewhere closes it. |
 | Section headings | The cobalt phrase is typed once when it scrolls into view. |
 | "Fits your stack" card | The React, Angular, Vue, Svelte and Blazor chips switch the code sample. |
 | "Content your app can trust" card | On hover the Word markup is struck out and the clean tag steps forward. |

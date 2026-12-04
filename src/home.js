@@ -146,7 +146,9 @@ const showTip = (cap) => {
   tip.classList.toggle('is-below', !above);
   tip.style.left = `${left}px`;
   tip.style.top = `${above ? r.y - th - 10 : r.y + r.h + 10}px`;
-  tip.style.setProperty('--arrow-x', `${r.x + 8 - left}px`);
+  // Checklist items point the arrow at their tick, inline items at their first letters.
+  const aim = cap.classList.contains('capi') ? Math.min(24, r.w / 2) : 8;
+  tip.style.setProperty('--arrow-x', `${r.x + aim - left}px`);
 
   gsap.killTweensOf(tip);
   if (reduceMotion) gsap.set(tip, { autoAlpha: 1, y: 0 });
@@ -164,9 +166,9 @@ const hideTip = () => {
 
 document.addEventListener('pointerdown', (e) => {
   lastPointer = e.pointerType || 'mouse';
-  if (openCap && !e.target.closest('.cap')) hideTip(); // a tap anywhere else closes it
+  if (openCap && !e.target.closest('.cap, .capi')) hideTip(); // a tap anywhere else closes it
 });
-$$('.cap').forEach((cap) => {
+$$('.cap, .capi').forEach((cap) => {
   cap.addEventListener('pointerenter', (e) => e.pointerType === 'mouse' && showTip(cap));
   cap.addEventListener('pointerleave', (e) => e.pointerType === 'mouse' && hideTip());
   cap.addEventListener('focus', () => cap.matches(':focus-visible') && showTip(cap));
@@ -179,6 +181,56 @@ $$('.cap').forEach((cap) => {
   });
 });
 window.addEventListener('keydown', (e) => e.key === 'Escape' && hideTip());
+
+/* ---------- 20 / 80 section: two versions, picked with the floating switch ---------- */
+
+/* "rows" is the default. The choice is remembered in the browser, ?scale=panels (or rows) in the
+   address overrides it, and V switches between the two. */
+const scaleSwitch = $('#scale-switch');
+const scaleButtons = $$('.switch-btn[data-scale]');
+const scaleViews = $$('[data-scale-view]');
+const scaleSection = $('#enterprise-grade');
+const SCALE_KEY = 'tiny-home-scale';
+const scaleNames = scaleViews.map((v) => v.dataset.scaleView);
+
+const remembered = () => {
+  try {
+    return localStorage.getItem(SCALE_KEY);
+  } catch {
+    return null; // private window
+  }
+};
+
+const setScale = (name, { user = false } = {}) => {
+  if (!scaleNames.includes(name)) return;
+  hideTip();
+  scaleViews.forEach((v) => (v.hidden = v.dataset.scaleView !== name));
+  scaleButtons.forEach((b) => b.setAttribute('aria-pressed', String(b.dataset.scale === name)));
+  ScrollTrigger.refresh();
+  if (!user) return;
+  try {
+    localStorage.setItem(SCALE_KEY, name);
+  } catch {
+    /* private window: the choice is just not remembered */
+  }
+  const view = scaleViews.find((v) => !v.hidden);
+  // The two versions differ in height, so bring the block into view when it is off screen.
+  const r = view.getBoundingClientRect();
+  if (r.bottom < 120 || r.top > window.innerHeight - 120) {
+    scaleSection.scrollIntoView({ behavior: reduceMotion ? 'auto' : 'smooth', block: 'start' });
+  }
+  if (!reduceMotion) gsap.fromTo(view, { autoAlpha: 0, y: 10 }, { autoAlpha: 1, y: 0, duration: 0.3, ease: 'power3.out', clearProps: 'all' });
+};
+
+scaleSwitch.hidden = false;
+scaleButtons.forEach((b) => b.addEventListener('click', () => setScale(b.dataset.scale, { user: true })));
+window.addEventListener('keydown', (e) => {
+  if (e.key.toLowerCase() !== 'v' || e.metaKey || e.ctrlKey || e.altKey) return;
+  if (e.target.closest?.('input, textarea, [contenteditable]')) return;
+  const now = scaleViews.find((v) => !v.hidden).dataset.scaleView;
+  setScale(scaleNames[(scaleNames.indexOf(now) + 1) % scaleNames.length], { user: true });
+});
+setScale(new URLSearchParams(location.search).get('scale') || remembered() || 'rows');
 
 /* ---------- "Fits your stack": the framework chips switch the snippet ---------- */
 

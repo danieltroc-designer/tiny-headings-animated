@@ -652,6 +652,136 @@
 
 /* ---------- Enterprise grade: 20% beside 80% ---------- */
 
+/* The 20 / 80 block comes in two versions; the floating switch shows one at a time. */
+[data-scale-view][hidden],
+.switch[hidden] {
+  display: none;
+}
+
+/* Version "rows" (Option D in Figma): one block of five equal rows. The white row is the 20%,
+   the four tinted rows are the 80%. */
+.split {
+  width: 1200px;
+  border: 1px solid var(--line);
+  border-radius: 24px;
+  background: var(--white);
+  overflow: hidden;
+}
+
+.split-band {
+  display: flex;
+  gap: 36px;
+  padding: 0 23px; /* 24 in Figma, less the 1 px border */
+}
+
+.split-band--core {
+  height: 119px;
+  align-items: center;
+}
+
+.split-band--ent {
+  height: 479px;
+  background: var(--cobalt-50);
+}
+
+.split-figure {
+  flex: none;
+  width: 200px;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  font-size: 14px;
+  line-height: 20px;
+  font-weight: 500;
+  color: var(--muted);
+}
+
+.split-figure strong {
+  font-size: 44px;
+  line-height: 48px;
+  font-weight: 600;
+  letter-spacing: -0.03em;
+  color: var(--ink-4);
+}
+
+.split-band--ent .split-figure {
+  padding-top: 24px;
+  color: var(--cobalt);
+}
+
+.split-band--ent .split-figure strong {
+  font-size: 96px;
+  line-height: 96px;
+  color: var(--cobalt);
+  white-space: nowrap;
+}
+
+.split-rows {
+  flex: 1;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+}
+
+.split-row {
+  flex: 1;
+  display: flex;
+  align-items: center;
+  gap: 20px;
+}
+
+.split-row + .split-row {
+  border-top: 1px solid var(--cobalt-100);
+}
+
+.split-title {
+  flex: none;
+  width: 268px;
+  font-size: 22px;
+  line-height: 30px;
+  font-weight: 600;
+  color: var(--ink);
+}
+
+.split-band--core .split-title {
+  color: var(--ink-2);
+}
+
+.split-items {
+  flex: 1;
+  min-width: 0;
+  font-size: 18px;
+  line-height: 30px;
+  color: var(--ink-2);
+  word-spacing: 5px; /* with the dot's margin: the same gap either side of each dot */
+}
+
+.split-band--core .split-items {
+  color: var(--muted);
+}
+
+.split-item {
+  display: inline;
+  white-space: nowrap;
+}
+
+.split-dot {
+  margin-left: 10px;
+  font-style: normal;
+}
+
+.home .capi {
+  word-spacing: normal;
+  border-radius: 4px;
+  cursor: help;
+  transition: color 0.15s ease;
+}
+
+.home .capi:hover,
+.home .capi.is-open {
+  color: var(--cobalt);
+}
+
 .scale {
   width: 1200px;
   display: flex;

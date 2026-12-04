@@ -153,7 +153,72 @@
             <p class="sec-lead">A toolbar and an AI button are the easy 20%. The other 80% is what keeps an editor working in production. TinyMCE takes care of it, release after release.</p>
           </div>
 
-          <div class="scale">
+          <!-- Two versions of the 20 / 80 block; the floating switch on the right edge picks one.
+               "rows" (Option D in Figma): one block of five equal rows, one of them is the 20%. -->
+          <div class="split" data-scale-view="rows">
+            <div class="split-band split-band--core">
+              <p class="split-figure"><strong>20%</strong><span>Core capabilities</span></p>
+              <div class="split-rows">
+                <div class="split-row">
+                  <h3 class="split-title">Polished core editing.</h3>
+                  <ul class="split-items">
+                    <li class="split-item"><button class="capi" type="button" data-tip="The cursor and text selection behave the same way in every browser, including inside tables and nested content.">Selection &amp; caret</button><i class="split-dot" aria-hidden="true">·</i></li>
+                    <li class="split-item"><button class="capi" type="button" data-tip="Users add, edit and remove links from the toolbar, a dialog or a keyboard shortcut.">Links</button><i class="split-dot" aria-hidden="true">·</i></li>
+                    <li class="split-item"><button class="capi" type="button" data-tip="Bulleted, numbered and nested lists behave the same way in every browser.">Lists</button><i class="split-dot" aria-hidden="true">·</i></li>
+                    <li class="split-item"><button class="capi" type="button" data-tip="Every change can be undone and redone step by step, including formatting and pasted content.">Undo</button><i class="split-dot" aria-hidden="true">·</i></li>
+                    <li class="split-item"><button class="capi" type="button" data-tip="Users drop images straight into the editor and drag content to a new place.">Drag &amp; drop</button><i class="split-dot" aria-hidden="true">·</i></li>
+                    <li class="split-item"><button class="capi" type="button" data-tip="Spelling is checked as users type, in many languages and against your own custom dictionaries.">Spell checking</button></li>
+                  </ul>
+                </div>
+              </div>
+            </div>
+            <div class="split-band split-band--ent">
+              <p class="split-figure"><strong>80%</strong><span>Enterprise-grade capabilities</span></p>
+              <div class="split-rows">
+                <div class="split-row">
+                  <h3 class="split-title">Clean content in and out.</h3>
+                  <ul class="split-items">
+                    <li class="split-item"><button class="capi" type="button" data-tip="PowerPaste brings in content from Word, Excel and Google Docs with the formatting intact and the hidden markup removed.">Paste from Word</button><i class="split-dot" aria-hidden="true">·</i></li>
+                    <li class="split-item"><button class="capi" type="button" data-tip="Users build and resize tables and merge cells, and advanced tables add column sorting and row numbering.">Advanced Tables</button><i class="split-dot" aria-hidden="true">·</i></li>
+                    <li class="split-item"><button class="capi" type="button" data-tip="Users insert, resize and caption images, and uploads go to the storage you choose.">Images &amp; uploads</button><i class="split-dot" aria-hidden="true">·</i></li>
+                    <li class="split-item"><button class="capi" type="button" data-tip="The editor outputs structured, valid HTML that your app can store, style and pass to other systems.">Clean HTML</button><i class="split-dot" aria-hidden="true">·</i></li>
+                    <li class="split-item"><button class="capi" type="button" data-tip="Unsafe code is stripped out of content before it reaches your app.">Sanitization</button></li>
+                  </ul>
+                </div>
+                <div class="split-row">
+                  <h3 class="split-title">Every change can be reviewed.</h3>
+                  <ul class="split-items">
+                    <li class="split-item"><button class="capi" type="button" data-tip="AI changes appear as exact insertions and deletions, so a reviewer sees what the model touched.">Precise AI diffs</button><i class="split-dot" aria-hidden="true">·</i></li>
+                    <li class="split-item"><button class="capi" type="button" data-tip="Changes are proposed as tracked suggestions that a reviewer accepts or rejects one by one.">Suggested edits</button><i class="split-dot" aria-hidden="true">·</i></li>
+                    <li class="split-item"><button class="capi" type="button" data-tip="Reviewers discuss a passage in threaded comments attached to the content.">Comments</button><i class="split-dot" aria-hidden="true">·</i></li>
+                    <li class="split-item"><button class="capi" type="button" data-tip="Users compare earlier versions of a document and restore the one they need.">Revision history</button></li>
+                  </ul>
+                </div>
+                <div class="split-row">
+                  <h3 class="split-title">Works for every user.</h3>
+                  <ul class="split-items">
+                    <li class="split-item"><button class="capi" type="button" data-tip="The Accessibility Checker flags WCAG and Section 508 issues in the content and helps authors fix them.">Accessibility</button><i class="split-dot" aria-hidden="true">·</i></li>
+                    <li class="split-item"><button class="capi" type="button" data-tip="The editor can be operated from the keyboard alone, with shortcuts for common actions.">Keyboard shortcuts</button><i class="split-dot" aria-hidden="true">·</i></li>
+                    <li class="split-item"><button class="capi" type="button" data-tip="Typing, selection and autocorrect work with the on-screen keyboards on iOS and Android.">Mobile keyboards</button><i class="split-dot" aria-hidden="true">·</i></li>
+                    <li class="split-item"><button class="capi" type="button" data-tip="The interface comes in 38 professionally translated languages and supports right-to-left scripts.">Languages &amp; RTL</button></li>
+                  </ul>
+                </div>
+                <div class="split-row">
+                  <h3 class="split-title">Maintenance is on us.</h3>
+                  <ul class="split-items">
+                    <li class="split-item"><button class="capi" type="button" data-tip="We test against new browser versions and ship fixes, so a browser update does not break your editor.">Browser updates</button><i class="split-dot" aria-hidden="true">·</i></li>
+                    <li class="split-item"><button class="capi" type="button" data-tip="Vulnerabilities are fixed and released on a published schedule.">Security patches</button><i class="split-dot" aria-hidden="true">·</i></li>
+                    <li class="split-item"><button class="capi" type="button" data-tip="We keep the libraries inside the editor up to date, so you do not have to track them.">Dependencies</button><i class="split-dot" aria-hidden="true">·</i></li>
+                    <li class="split-item"><button class="capi" type="button" data-tip="When a provider retires a model, we update the AI service so your AI features keep working.">Retired AI models</button><i class="split-dot" aria-hidden="true">·</i></li>
+                    <li class="split-item"><button class="capi" type="button" data-tip="Official integrations for React, Angular, Vue and other frameworks are kept current with each release.">Framework integrations</button></li>
+                  </ul>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- "panels": two panels side by side. -->
+          <div class="scale" data-scale-view="panels" hidden>
             <div class="panel panel--core">
               <p class="panel-label">Core capabilities <span class="chip">20%</span></p>
               <div class="caps">
@@ -562,6 +627,14 @@
     </div>
 
     <span class="measure" id="measure" aria-hidden="true"></span>
+    <!-- Switch between the two versions of the 20 / 80 section. Fixed to the window edge, outside
+         the page frame, so it never moves the layout. It needs JavaScript, so it starts hidden. -->
+    <nav class="switch" id="scale-switch" aria-label="Version of the 20 / 80 section" hidden>
+      <span class="switch-label" id="scale-label">20 / 80</span>
+      <button type="button" class="switch-btn switch-btn--text" data-scale="rows" aria-pressed="true" aria-describedby="scale-label" title="One block of five rows, one of them is the 20% (press V to switch)">Rows</button>
+      <button type="button" class="switch-btn switch-btn--text" data-scale="panels" aria-pressed="false" aria-describedby="scale-label" title="Two panels side by side (press V to switch)">Panels</button>
+    </nav>
+
     <script type="module" src="/src/home.js"></script>
   </body>
 </html>
