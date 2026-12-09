@@ -10,7 +10,7 @@ import { $, $$, frame, reduceMotion, fit, inFrame, typeHeading, countUp, once } 
 
 /* Everything on the page is in the HTML and visible without JavaScript. Nothing is faded or
    slid in on load. This file only adds behaviour on top: the headline word swap, the demo tabs,
-   the capability tooltips, typed section headings, counters and hover details. */
+   the capability tooltips, the framework chips, typed section headings and counters. */
 
 /* The scaled frame, the sticky navigation, typed headings and counting figures are shared with
    the other full-page prototypes: see common.js. */
@@ -217,30 +217,6 @@ const showSnippet = (fw) => {
   });
 };
 chips.forEach((chip) => chip.addEventListener('click', () => !chip.classList.contains('is-active') && showSnippet(chip.dataset.fw)));
-
-/* ---------- Small hover scenes on the Why cards ---------- */
-
-const hoverScene = (card, build) => {
-  if (!card || reduceMotion) return;
-  const tl = build(gsap.timeline({ paused: true }));
-  card.addEventListener('mouseenter', () => tl.play());
-  card.addEventListener('mouseleave', () => tl.reverse());
-};
-
-// Paste clean-up: the Word markup fades back and the clean tag steps forward.
-hoverScene($('#card-paste'), (tl) =>
-  tl
-    .to('#card-paste .snip-line--minus', { opacity: 0.45, duration: 0.3, ease: 'power2.out' })
-    .fromTo('#card-paste .snip-line--plus', { x: 0 }, { x: 4, backgroundColor: 'rgba(102, 215, 181, 0.16)', duration: 0.3, ease: 'back.out(2)' }, '-=0.1'),
-);
-
-// Config: the two plugin lines light up one after the other.
-hoverScene($('#card-config'), (tl) =>
-  tl.to('#card-config .snip-row--hl', { x: 4, backgroundColor: 'rgba(102, 215, 181, 0.16)', duration: 0.25, ease: 'power2.out', stagger: 0.09 }),
-);
-
-// Infrastructure: the three tags are picked out left to right.
-hoverScene($('#card-infra'), (tl) => tl.to('#card-infra .infra-tag', { color: '#002fe6', borderColor: '#99acf5', duration: 0.2, stagger: 0.1 }));
 
 /* ---------- Closing headline: the selection sweeps across the last phrase ---------- */
 

@@ -844,17 +844,9 @@ body:not(.contact) .lead {
   flex-direction: column;
   justify-content: space-between;
   gap: 24px;
-  transition:
-    border-color 0.2s,
-    box-shadow 0.25s var(--ease),
-    transform 0.25s var(--ease);
 }
 
-.card:hover {
-  border-color: #99acf5;
-  box-shadow: 0 14px 32px -18px rgb(0 47 230 / 0.35);
-  transform: translateY(-2px);
-}
+/* The Why cards are not links, so they have no hover state. */
 
 .copy {
   position: relative;

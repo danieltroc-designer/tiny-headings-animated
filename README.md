@@ -32,8 +32,7 @@ What you can click or hover:
 | "Enterprise-grade capabilities" lists | Hover, focus or tap any item for a one-sentence explanation. Esc or a tap elsewhere closes it. |
 | Section headings | The cobalt phrase is typed once when it scrolls into view. |
 | "Fits your stack" card | The React, Angular, Vue, Svelte and Blazor chips switch the code sample. Every sample is four lines, so the box keeps its size. The chosen chip is filled in white (in Figma all chips look the same). |
-| "Content your app can trust" card | On hover the struck-out Word markup fades back and the clean tag steps forward. |
-| "Extend it through config" and "Runs inside your infrastructure" cards | On hover the plugin lines, or the three tags, light up in turn. |
+| Other "Why TinyMCE" cards | Nothing: they are not links, so they do not react to the pointer. |
 | Customer stories | The figures count up when they scroll into view. |
 | Closing headline | The white selection sweeps across "editor-of-choice". |
 | Cards, buttons, links, logos | Hover states. |
