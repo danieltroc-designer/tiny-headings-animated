@@ -1,8 +1,9 @@
 /* Homepage prototype. Loaded after styles.css, which supplies the tokens, the 1440 px frame,
    the hero headline, the demo stage and the logo cells. All sizes are design pixels from the
-   Figma frame "Home · copy from artifact (V1, as edited)". */
+   Figma frame "Home / Actual". */
 
 :root {
+  --ink-1: #242b41; /* lead paragraphs */
   --ink-2: #3d4256;
   --ink-4: #9ea1ab;
   --cobalt-600: #0026b8;
@@ -270,6 +271,11 @@
 }
 
 /* ---------- Hero overrides ---------- */
+
+/* The stage ends 24 px under the editor window: the homepage has no caption below it. */
+.home .stage {
+  height: 816px;
+}
 
 .home .tabs {
   padding: 4px;
@@ -637,6 +643,17 @@
   color: var(--muted);
 }
 
+/* The homepage leads are 18/28 in a darker grey. The Contact Sales page keeps the style above. */
+body:not(.contact) .sec-lead {
+  font-size: 18px;
+  line-height: 28px;
+  color: var(--ink-1);
+}
+
+body:not(.contact) .lead {
+  color: var(--ink-1);
+}
+
 .chip {
   display: inline-block;
   padding: 2px 6px;
@@ -650,193 +667,34 @@
   white-space: nowrap;
 }
 
-/* ---------- Enterprise grade: 20% beside 80% ---------- */
+/* ---------- Enterprise grade: one panel, four columns ---------- */
 
-/* The 20 / 80 block comes in two versions; the floating switch shows one at a time. */
-[data-scale-view][hidden],
-.switch[hidden] {
-  display: none;
-}
-
-/* Version "rows" (Option D in Figma): one block of five equal rows. The white row is the 20%,
-   the four tinted rows are the 80%. */
-.split {
+.caps-panel {
   width: 1200px;
-  border: 1px solid var(--line);
+  padding: 40px;
   border-radius: 24px;
-  background: var(--white);
-  overflow: hidden;
-}
-
-.split-band {
-  display: flex;
-  gap: 36px;
-  padding: 0 23px; /* 24 in Figma, less the 1 px border */
-}
-
-.split-band--core {
-  height: 119px;
-  align-items: center;
-}
-
-.split-band--ent {
-  height: 479px;
   background: var(--cobalt-50);
-}
-
-.split-figure {
-  flex: none;
-  width: 200px;
   display: flex;
   flex-direction: column;
-  gap: 8px;
-  font-size: 14px;
-  line-height: 20px;
-  font-weight: 500;
-  color: var(--muted);
+  gap: 40px;
 }
 
-.split-figure strong {
-  font-size: 44px;
-  line-height: 48px;
+/* "Enterprise-grade capabilities": the first word is muted, the second is ink. */
+.group-heading {
+  font-size: 28px;
+  line-height: 36px;
   font-weight: 600;
-  letter-spacing: -0.03em;
-  color: var(--ink-4);
-}
-
-.split-band--ent .split-figure {
-  padding-top: 24px;
-  color: var(--cobalt);
-}
-
-.split-band--ent .split-figure strong {
-  font-size: 96px;
-  line-height: 96px;
-  color: var(--cobalt);
-  white-space: nowrap;
-}
-
-.split-rows {
-  flex: 1;
-  min-width: 0;
-  display: flex;
-  flex-direction: column;
-}
-
-.split-row {
-  flex: 1;
-  display: flex;
-  align-items: center;
-  gap: 20px;
-}
-
-.split-row + .split-row {
-  border-top: 1px solid var(--cobalt-100);
-}
-
-.split-title {
-  flex: none;
-  width: 268px;
-  font-size: 22px;
-  line-height: 30px;
-  font-weight: 600;
+  letter-spacing: -0.02em;
   color: var(--ink);
 }
 
-.split-band--core .split-title {
-  color: var(--ink-2);
-}
-
-.split-items {
-  flex: 1;
-  min-width: 0;
-  font-size: 18px;
-  line-height: 30px;
-  color: var(--ink-2);
-  word-spacing: 5px; /* with the dot's margin: the same gap either side of each dot */
-}
-
-.split-band--core .split-items {
+.group-heading span {
   color: var(--muted);
-}
-
-.split-item {
-  display: inline;
-  white-space: nowrap;
-}
-
-.split-dot {
-  margin-left: 10px;
-  font-style: normal;
-}
-
-.home .capi {
-  word-spacing: normal;
-  border-radius: 4px;
-  cursor: help;
-  transition: color 0.15s ease;
-}
-
-.home .capi:hover,
-.home .capi.is-open {
-  color: var(--cobalt);
-}
-
-.scale {
-  width: 1200px;
-  display: flex;
-  gap: 24px;
-}
-
-.panel {
-  padding: 20px 24px 28px;
-  border-radius: 16px;
-  display: flex;
-  flex-direction: column;
-  gap: 20px;
-}
-
-.panel--core {
-  width: 221px;
-  flex: none;
-  background: var(--white);
-  border: 1px solid var(--line);
-  --cap: var(--muted);
-  --cap-check: var(--ink-4);
-}
-
-.panel--ent {
-  flex: 1;
-  background: var(--cobalt-50);
-  border: 1px solid var(--cobalt-50);
-  --cap: var(--ink-2);
-  --cap-check: var(--cobalt);
-}
-
-.panel-label {
-  display: flex;
-  align-items: center;
-  gap: 8px;
-  height: 22px;
-  font-size: 14px;
-  line-height: 20px;
-  font-weight: 500;
-  color: var(--muted);
-}
-
-.panel--ent .panel-label {
-  color: var(--cobalt);
-}
-
-.panel--ent .chip {
-  background: var(--white);
-  border-color: var(--white);
-  color: var(--cobalt);
 }
 
 .caps {
   display: flex;
-  gap: 24px;
+  gap: 40px;
 }
 
 .cap-group {
@@ -844,13 +702,12 @@
   min-width: 0;
   display: flex;
   flex-direction: column;
-  gap: 16px;
+  gap: 20px;
 }
 
 .cap-title {
-  min-height: 52px;
-  font-size: 18px;
-  line-height: 26px;
+  font-size: 22px;
+  line-height: 30px;
   font-weight: 600;
   color: var(--ink);
 }
@@ -859,16 +716,16 @@
   display: flex;
   flex-direction: column;
   align-items: flex-start;
-  gap: 10px;
+  gap: 12px;
 }
 
 .home .cap {
   display: inline-flex;
   align-items: center;
   gap: 8px;
-  font-size: 15px;
-  line-height: 22px;
-  color: var(--cap);
+  font-size: 16px;
+  line-height: 24px;
+  color: var(--ink-2);
   white-space: nowrap;
   border-radius: 4px;
   cursor: help;
@@ -877,8 +734,7 @@
 
 .cap svg {
   flex: none;
-  color: var(--cap-check);
-  transition: color 0.15s;
+  color: var(--cobalt);
 }
 
 .home .cap:hover,
@@ -886,23 +742,17 @@
   color: var(--cobalt);
 }
 
-.cap:hover svg,
-.cap.is-open svg {
-  color: var(--cobalt);
-}
-
 .footnote {
   display: flex;
   align-items: center;
-  gap: 20px;
-  font-size: 18px;
-  line-height: 28px;
-  color: var(--muted);
+  gap: 16px;
+  font-size: 16px;
+  line-height: 24px;
+  color: var(--ink);
 }
 
 .footnote strong {
   font-weight: 600;
-  color: var(--ink);
 }
 
 /* Tooltip for the capabilities. One element, positioned by home.js. */
@@ -943,41 +793,17 @@
   top: -4px;
 }
 
-/* ---------- Why TinyMCE: two labelled panels ---------- */
+/* ---------- Why TinyMCE: three rows of cards, then one button ---------- */
+
+#why {
+  padding-bottom: 96px;
+}
 
 .bento {
   width: 1200px;
   display: flex;
   flex-direction: column;
-  gap: 24px;
-}
-
-.group {
-  padding: 20px 24px 24px;
-  border-radius: 24px;
-  display: flex;
-  flex-direction: column;
-  gap: 24px;
-}
-
-.group--devs {
-  border: 1px solid var(--line);
-}
-
-.group--ent {
-  background: var(--cobalt-50);
-  border: 1px solid var(--cobalt-50);
-}
-
-.group-label {
-  font-size: 14px;
-  line-height: 20px;
-  font-weight: 500;
-  color: var(--muted);
-}
-
-.group--ent .group-label {
-  color: var(--cobalt);
+  gap: 28px;
 }
 
 .row {
@@ -993,13 +819,15 @@
   height: 296px;
 }
 
-.row--ent2 {
-  height: 292px;
+.row--ent2 > .card {
+  flex: 1;
+  min-width: 0;
+  justify-content: flex-start;
 }
 
 .col {
-  flex: 1;
-  min-width: 0;
+  flex: none;
+  width: 564px;
   display: flex;
   flex-direction: column;
   gap: 24px;
@@ -1063,17 +891,53 @@
   pointer-events: none;
 }
 
-/* Fits your stack */
+/* Code colours, shared by the three dark snippets. */
+.code,
+.snip {
+  --code-bg: #050812;
+  --code-text: #e6eafd;
+  --code-keyword: #6682f0;
+  --code-component: #74bdef;
+  --code-string: #66d7b5;
+  --code-property: #ccd5fa;
+  --code-punct: #9ea1ab;
+  --code-removed: #f06688;
+  background: var(--code-bg);
+  color: var(--code-text);
+  font-family: var(--font-mono);
+}
+
+.code b,
+.snip b {
+  font-weight: inherit;
+}
+
+.t-k {
+  color: var(--code-keyword);
+}
+
+.t-c {
+  color: var(--code-component);
+}
+
+.t-s {
+  color: var(--code-string);
+}
+
+.t-p {
+  color: var(--code-property);
+}
+
+.t-d {
+  color: var(--code-punct);
+}
+
+/* Fits your stack: copy on top, then the framework chips and the code sample at the bottom. */
 .card--stack {
   flex: 1;
   min-width: 0;
   background: var(--cobalt);
-  border-color: var(--cobalt);
-}
-
-.card--stack:hover,
-.card--security:hover {
-  border-color: transparent;
+  border: 0; /* the two coloured cards have no outline in Figma, so their content starts at 24 px */
 }
 
 .glow--deep {
@@ -1096,17 +960,18 @@
 
 .stack-visual {
   position: relative;
+  flex: 1;
+  min-height: 0;
   display: flex;
   flex-direction: column;
+  justify-content: flex-end;
   gap: 12px;
 }
 
 .code {
   padding: 12px 16px;
   border-radius: 10px;
-  background: rgb(255 255 255 / 0.1);
-  border: 1px solid rgb(255 255 255 / 0.2);
-  font-family: var(--font-mono);
+  border: 1px solid rgb(255 255 255 / 0.14);
   overflow: hidden;
 }
 
@@ -1114,14 +979,13 @@
   margin-bottom: 8px;
   font-size: 11px;
   line-height: 16px;
-  color: rgb(255 255 255 / 0.6);
+  color: var(--code-punct);
 }
 
 .code-lines {
   font-family: inherit;
   font-size: 12.5px;
   line-height: 22px;
-  color: var(--white);
   white-space: pre;
   margin: 0;
 }
@@ -1130,11 +994,6 @@
   display: block;
   height: 22px;
   clip-path: inset(0 calc(100% - var(--reveal, 100%)) 0 0);
-}
-
-.code-lines em {
-  font-style: normal;
-  color: #b3c1f8;
 }
 
 .fchips {
@@ -1162,6 +1021,7 @@
   background: rgb(255 255 255 / 0.24);
 }
 
+/* Not in Figma, where every chip looks the same: the chosen framework is filled in. */
 .home .fchip.is-active {
   background: var(--white);
   border-color: var(--white);
@@ -1172,11 +1032,10 @@
   cursor: default;
 }
 
-/* The two white developer cards: copy beside a small code visual */
+/* The two white developer cards: copy beside a small dark snippet that fills the card's height. */
 .card--side {
   flex: 1;
   flex-direction: row;
-  align-items: center;
   justify-content: flex-start;
 }
 
@@ -1190,9 +1049,6 @@
   width: 216px;
   padding: 14px 16px;
   border-radius: 12px;
-  background: var(--tint);
-  border: 1px solid var(--line);
-  font-family: var(--font-mono);
   font-size: 12px;
   line-height: 20px;
   display: flex;
@@ -1206,17 +1062,22 @@
 .snip-line {
   display: flex;
   gap: 10px;
-  color: var(--muted);
+  border-radius: 4px;
+}
+
+.snip-line--minus {
+  color: var(--code-removed);
 }
 
 .snip-old {
-  position: relative;
   text-decoration: line-through;
-  text-decoration-color: transparent;
 }
 
 .snip-line--plus {
-  color: var(--cobalt);
+  color: var(--code-string);
+}
+
+.snip-new {
   font-weight: 500;
 }
 
@@ -1224,21 +1085,24 @@
   display: block;
   white-space: pre;
   margin: 0;
-  color: var(--ink-2);
   border-radius: 4px;
 }
 
-.snip-row--hl {
-  color: var(--cobalt);
-  font-weight: 500;
-}
-
-/* Security review */
+/* Security review: copy, then the badges, then the link. */
 .card--security {
-  width: 660px;
+  width: 710px;
   flex: none;
   background: var(--navy);
-  border-color: var(--navy);
+  border: 0;
+}
+
+.card--security .copy p {
+  color: var(--white);
+}
+
+.home .card--security .link {
+  position: relative;
+  align-self: flex-start;
 }
 
 .glow--navy {
@@ -1261,131 +1125,52 @@
 .compliance li {
   display: flex;
   align-items: center;
+  justify-content: center;
 }
 
 .compliance img {
   display: block;
 }
 
+.compliance-hipaa {
+  width: 92px;
+}
+
 .compliance-vpat {
   gap: 12px;
   margin-left: -4px; /* 20 px after the three seals, as in Figma */
-  font-size: 15px;
+  font-size: 11px;
   line-height: 20px;
   font-weight: 600;
   color: var(--white);
 }
 
-/* Your infrastructure */
+/* Your infrastructure: three tags on a cobalt-50 strip, copy at the bottom. */
 .card--infra {
   flex: 1;
   min-width: 0;
 }
 
 .infra {
-  position: relative;
+  height: 60px;
   padding: 20px 0 18px;
-  border: 1px solid var(--cobalt);
   border-radius: 12px;
+  background: var(--cobalt-50);
   display: flex;
+  justify-content: center;
+  gap: 8px;
 }
 
-.infra-legend {
-  position: absolute;
-  left: 12px;
-  top: -8px;
-  padding: 0 6px;
+.infra-tag {
+  padding: 2px 6px;
+  border: 1px solid var(--line);
+  border-radius: 6px;
   background: var(--white);
-  font-size: 12px;
+  font-size: 11px;
   line-height: 16px;
   font-weight: 500;
-  color: var(--cobalt);
-}
-
-.infra-cell {
-  flex: 1;
-  font-size: 14px;
-  line-height: 20px;
-  font-weight: 500;
-  text-align: center;
-  color: var(--ink);
-  transition: color 0.2s;
-}
-
-.infra-cell + .infra-cell {
-  border-left: 1px solid var(--line);
-}
-
-/* Checklist cards */
-.card--list {
-  width: 466px;
-  flex: none;
-}
-
-.card--a11y {
-  width: 366px;
-}
-
-.ticks {
-  display: flex;
-  flex-direction: column;
-  gap: 10px;
-  font-size: 14px;
-  line-height: 20px;
-  font-weight: 500;
-  color: var(--ink);
-}
-
-.ticks li {
-  display: flex;
-  align-items: center;
-  gap: 9px;
-}
-
-.ticks svg {
-  flex: none;
-  color: var(--cobalt);
-}
-
-.col--support {
-  flex: 1;
-}
-
-.card--support {
-  flex: 1;
-  justify-content: flex-end;
-}
-
-.home .sales {
-  height: 82px;
-  flex: none;
-  padding: 0 24px;
-  border-radius: 16px;
-  background: var(--cobalt);
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  font-size: 20px;
-  line-height: 28px;
-  font-weight: 700;
-  color: var(--white);
-  transition:
-    background-color 0.18s,
-    box-shadow 0.25s var(--ease);
-}
-
-.home .sales:hover {
-  background: var(--cobalt-600);
-  box-shadow: 0 14px 28px -14px rgb(0 47 230 / 0.7);
-}
-
-.sales-arrow {
-  font-size: 24px;
-  transition: transform 0.3s var(--ease);
-}
-
-.sales:hover .sales-arrow {
-  transform: translateX(6px);
+  color: var(--muted);
+  white-space: nowrap;
 }
 
 /* ---------- Works with your stack ---------- */
@@ -1402,7 +1187,7 @@
 }
 
 .home .integ {
-  height: 152px;
+  height: 151px;
   background: var(--white);
   display: flex;
   flex-direction: column;
@@ -1416,6 +1201,10 @@
   transition:
     background-color 0.2s,
     color 0.2s;
+}
+
+.home .integ:nth-child(n + 7) {
+  height: 152px;
 }
 
 .integ img {
@@ -1469,7 +1258,6 @@
   display: flex;
   flex-direction: column;
   justify-content: space-between;
-  gap: 20px;
   transition:
     border-color 0.2s,
     box-shadow 0.25s var(--ease),
@@ -1598,6 +1386,11 @@
   color: var(--ink);
 }
 
+/* The homepage quotes carry their own line breaks (see home.html). */
+body:not(.contact) .story blockquote {
+  white-space: nowrap;
+}
+
 .story-foot {
   display: flex;
   flex-direction: column;
@@ -1623,6 +1416,14 @@
   line-height: 20px;
   font-weight: 600;
   color: var(--cobalt);
+}
+
+img.avatar {
+  object-fit: cover;
+}
+
+body:not(.contact) .who {
+  align-self: stretch;
 }
 
 .who {
@@ -1826,6 +1627,10 @@
   flex-direction: column;
   align-items: flex-start;
   gap: 12px;
+}
+
+body:not(.contact) .footer-group li {
+  display: flex;
 }
 
 .home .footer-group a {

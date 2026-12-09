@@ -14,7 +14,7 @@ placeholder: section heights and background colours match the design, content is
 
 ## Homepage prototype (`/home.html`)
 
-The whole homepage, built from the Figma frame **Home · copy from artifact (V1, as edited)**:
+The whole homepage, built from the Figma frame **Home / Actual** (synced on 9 Dec 2026):
 navigation, hero, editor demo, customer logos, capabilities, Why TinyMCE, integrations,
 premium plugins, customer stories, closing call to action and footer. Open `/home.html`
 (with `npm run dev`: `http://localhost:5173/home.html`).
@@ -28,13 +28,12 @@ What you can click or hover:
 
 | Where | What happens |
 | --- | --- |
-| Editor demo tabs | Click, or use the arrow keys, to switch the demo. The white pill slides to the tab and the caption under the window changes. Newsletter is the designed one and its text is editable; Document Editor is a stand-in; Essentials and Help Desk are blocked out. |
-| 20 / 80 switch (floating on the right edge) | Switches the capabilities block between two versions: **Rows** (the default; one block of five equal rows where the white row is the 20% and the four tinted rows are the 80%, Option D in Figma) and **Panels** (two panels side by side). `V` switches too, the choice is remembered in the browser, and `?scale=panels` or `?scale=rows` in the address opens a specific one. |
-| Capability lists (both versions) | Hover, focus or tap any item for a one-sentence explanation. Esc or a tap elsewhere closes it. |
+| Editor demo tabs | Click, or use the arrow keys, to switch the demo. The white pill slides to the tab. Newsletter is the designed one and its text is editable; Document Editor is a stand-in; Essentials and Help Desk are blocked out. |
+| "Enterprise-grade capabilities" lists | Hover, focus or tap any item for a one-sentence explanation. Esc or a tap elsewhere closes it. |
 | Section headings | The cobalt phrase is typed once when it scrolls into view. |
-| "Fits your stack" card | The React, Angular, Vue, Svelte and Blazor chips switch the code sample. |
-| "Content your app can trust" card | On hover the Word markup is struck out and the clean tag steps forward. |
-| "Extend it through config" and "Runs inside your infrastructure" cards | On hover the plugin lines, or the three parts, light up in turn. |
+| "Fits your stack" card | The React, Angular, Vue, Svelte and Blazor chips switch the code sample. Every sample is four lines, so the box keeps its size. The chosen chip is filled in white (in Figma all chips look the same). |
+| "Content your app can trust" card | On hover the struck-out Word markup fades back and the clean tag steps forward. |
+| "Extend it through config" and "Runs inside your infrastructure" cards | On hover the plugin lines, or the three tags, light up in turn. |
 | Customer stories | The figures count up when they scroll into view. |
 | Closing headline | The white selection sweeps across "editor-of-choice". |
 | Cards, buttons, links, logos | Hover states. |
@@ -49,8 +48,9 @@ Links that have no destination yet stay on the page. The navigation menus are no
 | Layout and hover states | `src/home.css` (on top of `src/styles.css`) |
 | Headline and rotating words | `VERSIONS.home` in `src/hero.js` |
 
-The Angular, Vue, Svelte and Blazor code samples and the look of the tooltips are not from Figma
-and need a review.
+The Angular, Vue, Svelte and Blazor code samples follow the TinyMCE 8 docs for each integration
+(checked on 9 Dec 2026); only the React sample is drawn in Figma. The look of the tooltips is not
+from Figma and needs a review. The customer quotes carry Figma's line breaks in `home.html`.
 
 ## Contact Sales prototype (`/contact-sales.html`)
 

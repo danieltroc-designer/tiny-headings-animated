@@ -5,7 +5,6 @@ import '@fontsource/fira-code/700.css';
 import './styles.css';
 import './home.css';
 import gsap from 'gsap';
-import { ScrollTrigger } from 'gsap/ScrollTrigger';
 import { Hero, STARTS } from './hero.js';
 import { $, $$, frame, reduceMotion, fit, inFrame, typeHeading, countUp, once } from './common.js';
 
@@ -36,7 +35,6 @@ const pill = $('.tab-pill', tabsEl);
 const tabs = $$('.tab', tabsEl);
 const canvas = $('#demo-canvas');
 const panels = $$('[data-panel]', canvas);
-const caption = $('#demo-caption');
 
 const placePill = (animate = false) => {
   const tab = $('.tab--active', tabsEl);
@@ -58,20 +56,7 @@ const showDemo = (name) => {
 
   panels.forEach((p) => (p.hidden = p !== panel));
   canvas.scrollTop = 0;
-  const text = panel.dataset.caption;
-  if (!reduceMotion) {
-    gsap.fromTo(panel, { autoAlpha: 0, y: 14 }, { autoAlpha: 1, y: 0, duration: 0.4, ease: 'power3.out', clearProps: 'transform' });
-    gsap.to(caption, {
-      autoAlpha: 0,
-      duration: 0.12,
-      onComplete: () => {
-        caption.textContent = text || ' ';
-        gsap.to(caption, { autoAlpha: text ? 1 : 0, duration: 0.25 });
-      },
-    });
-  } else {
-    caption.textContent = text || ' ';
-  }
+  if (!reduceMotion) gsap.fromTo(panel, { autoAlpha: 0, y: 14 }, { autoAlpha: 1, y: 0, duration: 0.4, ease: 'power3.out', clearProps: 'transform' });
 };
 
 tabs.forEach((tab, i) => {
@@ -110,9 +95,8 @@ const showTip = (cap) => {
   tip.classList.toggle('is-below', !above);
   tip.style.left = `${left}px`;
   tip.style.top = `${above ? r.y - th - 10 : r.y + r.h + 10}px`;
-  // Checklist items point the arrow at their tick, inline items at their first letters.
-  const aim = cap.classList.contains('capi') ? Math.min(24, r.w / 2) : 8;
-  tip.style.setProperty('--arrow-x', `${r.x + aim - left}px`);
+  // The arrow points at the item's tick.
+  tip.style.setProperty('--arrow-x', `${r.x + 8 - left}px`);
 
   gsap.killTweensOf(tip);
   if (reduceMotion) gsap.set(tip, { autoAlpha: 1, y: 0 });
@@ -130,9 +114,9 @@ const hideTip = () => {
 
 document.addEventListener('pointerdown', (e) => {
   lastPointer = e.pointerType || 'mouse';
-  if (openCap && !e.target.closest('.cap, .capi')) hideTip(); // a tap anywhere else closes it
+  if (openCap && !e.target.closest('.cap')) hideTip(); // a tap anywhere else closes it
 });
-$$('.cap, .capi').forEach((cap) => {
+$$('.cap').forEach((cap) => {
   cap.addEventListener('pointerenter', (e) => e.pointerType === 'mouse' && showTip(cap));
   cap.addEventListener('pointerleave', (e) => e.pointerType === 'mouse' && hideTip());
   cap.addEventListener('focus', () => cap.matches(':focus-visible') && showTip(cap));
@@ -146,80 +130,61 @@ $$('.cap, .capi').forEach((cap) => {
 });
 window.addEventListener('keydown', (e) => e.key === 'Escape' && hideTip());
 
-/* ---------- 20 / 80 section: two versions, picked with the floating switch ---------- */
-
-/* "rows" is the default. The choice is remembered in the browser, ?scale=panels (or rows) in the
-   address overrides it, and V switches between the two. */
-const scaleSwitch = $('#scale-switch');
-const scaleButtons = $$('.switch-btn[data-scale]');
-const scaleViews = $$('[data-scale-view]');
-const scaleSection = $('#enterprise-grade');
-const SCALE_KEY = 'tiny-home-scale';
-const scaleNames = scaleViews.map((v) => v.dataset.scaleView);
-
-const remembered = () => {
-  try {
-    return localStorage.getItem(SCALE_KEY);
-  } catch {
-    return null; // private window
-  }
-};
-
-const setScale = (name, { user = false } = {}) => {
-  if (!scaleNames.includes(name)) return;
-  hideTip();
-  scaleViews.forEach((v) => (v.hidden = v.dataset.scaleView !== name));
-  scaleButtons.forEach((b) => b.setAttribute('aria-pressed', String(b.dataset.scale === name)));
-  ScrollTrigger.refresh();
-  if (!user) return;
-  try {
-    localStorage.setItem(SCALE_KEY, name);
-  } catch {
-    /* private window: the choice is just not remembered */
-  }
-  const view = scaleViews.find((v) => !v.hidden);
-  // The two versions differ in height, so bring the block into view when it is off screen.
-  const r = view.getBoundingClientRect();
-  if (r.bottom < 120 || r.top > window.innerHeight - 120) {
-    scaleSection.scrollIntoView({ behavior: reduceMotion ? 'auto' : 'smooth', block: 'start' });
-  }
-  if (!reduceMotion) gsap.fromTo(view, { autoAlpha: 0, y: 10 }, { autoAlpha: 1, y: 0, duration: 0.3, ease: 'power3.out', clearProps: 'all' });
-};
-
-scaleSwitch.hidden = false;
-scaleButtons.forEach((b) => b.addEventListener('click', () => setScale(b.dataset.scale, { user: true })));
-window.addEventListener('keydown', (e) => {
-  if (e.key.toLowerCase() !== 'v' || e.metaKey || e.ctrlKey || e.altKey) return;
-  if (e.target.closest?.('input, textarea, [contenteditable]')) return;
-  const now = scaleViews.find((v) => !v.hidden).dataset.scaleView;
-  setScale(scaleNames[(scaleNames.indexOf(now) + 1) % scaleNames.length], { user: true });
-});
-setScale(new URLSearchParams(location.search).get('scale') || remembered() || 'rows');
-
 /* ---------- "Fits your stack": the framework chips switch the snippet ---------- */
 
-/* Illustrative snippets for each official integration. React is the one drawn in Figma. */
-const s = (text) => `<em>${text}</em>`;
+/* One sample per official integration, each exactly four lines so the box never changes size.
+   React is the one drawn in Figma; the others follow the TinyMCE docs for that integration.
+   Colours: k keyword, c component, s string, p property, d punctuation (the .t-* rules in home.css). */
+const esc = (text) => text.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
+const token = (type) => (text) => `<b class="t-${type}">${esc(text)}</b>`;
+const [k, c, s, p, d] = ['k', 'c', 's', 'p', 'd'].map(token);
+const plugins = "'powerpaste a11ychecker'";
 const SNIPPETS = {
   react: {
     file: 'App.jsx',
-    lines: [`import { Editor } from ${s("'@tinymce/tinymce-react'")};`, `const init = { plugins: ${s("'powerpaste a11ychecker'")} };`, ' ', `&lt;Editor apiKey=${s('"your-api-key"')} init={init} /&gt;`],
+    lines: [
+      `${k('import')} ${d('{')} Editor ${d('}')} ${k('from')} ${s("'@tinymce/tinymce-react'")}${d(';')}`,
+      `${k('const')} init ${d('=')} ${d('{')} ${p('plugins')}${d(':')} ${s(plugins)} ${d('};')}`,
+      ' ',
+      `${d('<')}${c('Editor')} ${p('apiKey')}${d('=')}${s('"your-api-key"')} ${p('init')}${d('={')}init${d('}')} ${d('/>')}`,
+    ],
   },
   angular: {
     file: 'app.component.ts',
-    lines: [`import { EditorComponent } from ${s("'@tinymce/tinymce-angular'")};`, `init = { plugins: ${s("'powerpaste a11ychecker'")} };`, ' ', `&lt;editor apiKey=${s('"your-api-key"')} [init]=${s('"init"')}&gt;&lt;/editor&gt;`],
+    lines: [
+      `${k('import')} ${d('{')} EditorComponent ${d('}')} ${k('from')} ${s("'@tinymce/tinymce-angular'")}${d(';')}`,
+      `init ${d('=')} ${d('{')} ${p('plugins')}${d(':')} ${s(plugins)} ${d('};')}`,
+      ' ',
+      `${d('<')}${c('editor')} ${p('apiKey')}${d('=')}${s('"your-api-key"')} ${p('[init]')}${d('=')}${s('"init"')}${d('></')}${c('editor')}${d('>')}`,
+    ],
   },
   vue: {
     file: 'App.vue',
-    lines: [`import Editor from ${s("'@tinymce/tinymce-vue'")};`, `const init = { plugins: ${s("'powerpaste a11ychecker'")} };`, ' ', `&lt;Editor api-key=${s('"your-api-key"')} :init=${s('"init"')} /&gt;`],
+    lines: [
+      `${k('import')} Editor ${k('from')} ${s("'@tinymce/tinymce-vue'")}${d(';')}`,
+      `${k('const')} init ${d('=')} ${d('{')} ${p('plugins')}${d(':')} ${s(plugins)} ${d('};')}`,
+      ' ',
+      `${d('<')}${c('Editor')} ${p('api-key')}${d('=')}${s('"your-api-key"')} ${p(':init')}${d('=')}${s('"init"')} ${d('/>')}`,
+    ],
   },
   svelte: {
     file: 'App.svelte',
-    lines: [`import Editor from ${s("'@tinymce/tinymce-svelte'")};`, `const conf = { plugins: ${s("'powerpaste a11ychecker'")} };`, ' ', `&lt;Editor apiKey=${s('"your-api-key"')} {conf} /&gt;`],
+    lines: [
+      `${k('import')} Editor ${k('from')} ${s("'@tinymce/tinymce-svelte'")}${d(';')}`,
+      `${k('const')} conf ${d('=')} ${d('{')} ${p('plugins')}${d(':')} ${s(plugins)} ${d('};')}`,
+      ' ',
+      `${d('<')}${c('Editor')} ${p('apiKey')}${d('=')}${s('"your-api-key"')} ${d('{')}conf${d('}')} ${d('/>')}`,
+    ],
   },
+  // Blazor takes its options as a dictionary passed to Conf, declared in the @code block.
   blazor: {
     file: 'Editor.razor',
-    lines: ['@using TinyMCE.Blazor', ' ', `&lt;Editor ApiKey=${s('"your-api-key"')}`, `  Conf="@(new() { [${s('"plugins"')}] = ${s('"powerpaste a11ychecker"')} })" /&gt;`],
+    lines: [
+      `${k('@using')} TinyMCE.Blazor`,
+      `${d('<')}${c('Editor')} ${p('ApiKey')}${d('=')}${s('"your-api-key"')} ${p('Conf')}${d('=')}${s('"@conf"')} ${d('/>')}`,
+      `${k('@code')} ${d('{')} ${c('Dictionary')}${d('<')}${k('string')}${d(',')} ${k('object')}${d('>')} conf ${d('=')} ${k('new')}${d('()')}`,
+      `  ${d('{')} ${d('{')} ${s('"plugins"')}${d(',')} ${s('"powerpaste a11ychecker"')} ${d('}')} ${d('};')} ${d('}')}`,
+    ],
   },
 };
 
@@ -262,20 +227,20 @@ const hoverScene = (card, build) => {
   card.addEventListener('mouseleave', () => tl.reverse());
 };
 
-// Paste clean-up: the Word markup is struck out and the clean tag steps forward.
+// Paste clean-up: the Word markup fades back and the clean tag steps forward.
 hoverScene($('#card-paste'), (tl) =>
   tl
-    .to('#card-paste .snip-old', { textDecorationColor: '#9ea1ab', opacity: 0.55, duration: 0.3, ease: 'power2.out' })
-    .fromTo('#card-paste .snip-line--plus', { x: 0 }, { x: 4, backgroundColor: 'rgba(0, 47, 230, 0.1)', duration: 0.3, ease: 'back.out(2)' }, '-=0.1'),
+    .to('#card-paste .snip-line--minus', { opacity: 0.45, duration: 0.3, ease: 'power2.out' })
+    .fromTo('#card-paste .snip-line--plus', { x: 0 }, { x: 4, backgroundColor: 'rgba(102, 215, 181, 0.16)', duration: 0.3, ease: 'back.out(2)' }, '-=0.1'),
 );
 
 // Config: the two plugin lines light up one after the other.
 hoverScene($('#card-config'), (tl) =>
-  tl.to('#card-config .snip-row--hl', { x: 4, backgroundColor: 'rgba(0, 47, 230, 0.1)', duration: 0.25, ease: 'power2.out', stagger: 0.09 }),
+  tl.to('#card-config .snip-row--hl', { x: 4, backgroundColor: 'rgba(102, 215, 181, 0.16)', duration: 0.25, ease: 'power2.out', stagger: 0.09 }),
 );
 
-// Infrastructure: the three parts are picked out left to right.
-hoverScene($('#card-infra'), (tl) => tl.to('#card-infra .infra-cell', { color: '#002fe6', duration: 0.2, stagger: 0.1 }));
+// Infrastructure: the three tags are picked out left to right.
+hoverScene($('#card-infra'), (tl) => tl.to('#card-infra .infra-tag', { color: '#002fe6', borderColor: '#99acf5', duration: 0.2, stagger: 0.1 }));
 
 /* ---------- Closing headline: the selection sweeps across the last phrase ---------- */
 
