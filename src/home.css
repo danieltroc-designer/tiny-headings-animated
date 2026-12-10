@@ -533,6 +533,11 @@
   gap: 16px;
 }
 
+/* Twelve logos: two rows of six. */
+.home .logos--home .logo-row {
+  grid-template-columns: repeat(6, 1fr);
+}
+
 .home .logo-cell img {
   transition: opacity 0.2s;
 }
