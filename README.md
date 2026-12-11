@@ -53,15 +53,15 @@ from Figma and needs a review. The customer quotes carry Figma's line breaks in 
 
 ## Contact Sales prototype (`/contact-sales.html`)
 
-Built from the Figma frame **V3: Contact Sales · light · form copy**: navigation, the intro with
-the form, "Why enterprise teams choose TinyMCE", FAQ and footer. "Contact Sales", "Talk to us"
+Built from the Figma frame **V3: Contact Sales · light · form copy** (synced on 11 Dec 2026):
+navigation, the intro with the form and the "Trusted by" logos, "Why enterprise teams choose TinyMCE", FAQ and footer. "Contact Sales", "Talk to us"
 and "Talk to sales" on the homepage lead here; the logo leads back to the homepage.
 
 Two things differ from the Figma frame:
 
 - **Customer stories are added** between "Why enterprise teams choose TinyMCE" and the FAQ. It is
-  the same section as on the homepage (same markup and styles), and its "Talk to sales" links
-  scroll back to the form.
+  the same section as on the homepage (same markup and styles, including the photo avatars and
+  the quotes' line breaks), and its "Talk to sales" links scroll back to the form.
 - **The FAQ sits on white instead of the light tint**, so the backgrounds keep alternating now
   that the stories are in between.
 
@@ -69,7 +69,7 @@ What you can click or hover:
 
 | Where | What happens |
 | --- | --- |
-| Headline | The selection is dragged across "sales team" when the page opens. |
+| Headline | The selection is dragged across "a real human" when the page opens. |
 | Form | Fields have hover and focus states. Submitting checks the required fields and the email format, with the browser's own messages under each field. A valid submit shows a confirmation with the first name; "Send another message" brings the form back. **Nothing is sent anywhere.** |
 | "Contact Sales" in the navigation, "Talk to sales" on the stories | Scroll to the form and put the cursor in the first field. |
 | Reason cards | Hover lifts the card and redraws its icon. |
@@ -108,6 +108,10 @@ npm run dev
 - The address ends in `#v1`, `#v2` or `#v3`, so a link opens on a specific version.
 
 ## Motion
+
+The full animation instructions for the homepage and the Contact Sales page, with every trigger,
+duration, delay and easing, are in [ANIMATIONS.md](ANIMATIONS.md). The notes below are about the
+hero prototypes page.
 
 Nothing is faded or slid in. The whole page, including every word of the headline, is visible from the first paint, and the headline is in the HTML itself, so it shows even if JavaScript fails. There is never an empty space where the phrase goes at load.
 

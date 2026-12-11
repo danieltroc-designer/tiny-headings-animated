@@ -50,10 +50,10 @@
           <div class="c-intro">
             <div class="c-copy">
               <h1 class="c-h1">
-                <span class="c-h1-line">Talk to our</span>
-                <span class="c-h1-line c-h1-line--2"><span class="c-sel" id="c-sel"><span class="c-sel-text">sales team</span></span><span class="c-caret" id="c-caret" aria-hidden="true"><svg class="c-flag" width="17" height="17"><use href="#i-flag" /></svg></span></span>
+                <span class="c-h1-line">Talk to</span>
+                <span class="c-h1-line c-h1-line--2"><span class="c-sel" id="c-sel"><span class="c-sel-text">a real human</span></span><span class="c-caret" id="c-caret" aria-hidden="true"><svg class="c-flag" width="17" height="17"><use href="#i-flag" /></svg></span></span>
               </h1>
-              <p class="c-lead">Find the right package for your team and talk through pricing.</p>
+              <p class="c-lead">Integrate an enterprise-grade rich text editor, in minutes.</p>
               <div class="c-ask">
                 <p class="c-ask-label">Ask us about</p>
                 <ul class="c-ask-list">
@@ -63,20 +63,25 @@
                 </ul>
               </div>
             </div>
-            <p class="c-badges">
-              <img src="/assets/badges/soc-grey.svg" width="60" height="56" alt="AICPA SOC 2 Type 2" />
-              <img src="/assets/badges/hipaa-grey.svg" width="91" height="48" alt="HIPAA" />
-              <img src="/assets/badges/gdpr-grey.svg" width="61" height="60" alt="GDPR" />
-            </p>
+            <!-- Eight customer logos in grey, drawn from the homepage logo files through a mask. -->
+            <div class="c-trusted">
+              <p class="c-ask-label" id="c-trusted-label">Trusted by</p>
+              <ul class="c-logos" aria-labelledby="c-trusted-label">
+                <li><span class="c-logo" role="img" aria-label="Microsoft" style="--logo: url('/assets/logo-microsoft.svg'); width: 79.5px; height: 16.9px"></span></li>
+                <li><span class="c-logo" role="img" aria-label="Atlassian" style="--logo: url('/assets/logo-atlassian.svg'); width: 89.9px; height: 11.2px"></span></li>
+                <li><span class="c-logo" role="img" aria-label="Nasdaq" style="--logo: url('/assets/logo-nasdaq.svg'); width: 70.2px; height: 20.5px"></span></li>
+                <li><span class="c-logo" role="img" aria-label="Adobe" style="--logo: url('/assets/logo-adobe.svg'); width: 68.1px; height: 17.9px"></span></li>
+                <li><span class="c-logo" role="img" aria-label="Visa" style="--logo: url('/assets/logo-visa.svg'); width: 44.5px; height: 14.4px"></span></li>
+                <li><span class="c-logo" role="img" aria-label="Boeing" style="--logo: url('/assets/logo-boeing.svg'); width: 82px; height: 19.1px"></span></li>
+                <li><span class="c-logo" role="img" aria-label="Intuit" style="--logo: url('/assets/logo-intuit.svg'); width: 74.8px; height: 15.4px"></span></li>
+                <li><span class="c-logo" role="img" aria-label="Google" style="--logo: url('/assets/logo-google.svg'); width: 63.4px; height: 21.1px"></span></li>
+              </ul>
+            </div>
           </div>
 
           <!-- The form checks the required fields and shows a confirmation. Nothing is sent anywhere. -->
           <form class="form-card" id="contact-form" novalidate>
             <div class="form-body" id="form-body">
-              <div class="form-head">
-                <h2 class="form-title">Tell us about your project</h2>
-                <p class="form-reply">Our sales team replies within 24 to 48 business hours.</p>
-              </div>
               <div class="form-row">
                 <div class="field">
                   <label for="f-first">First name</label>
@@ -146,7 +151,7 @@
               <svg class="reason-icon" width="24" height="24" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path pathLength="1" d="M4 14V12C4 7.6 7.6 4 12 4C16.4 4 20 7.6 20 12V14M20 18.5C20 19.9 18.9 21 17.5 21H13.5M4 13.5H6C6.6 13.5 7 13.9 7 14.5V17.5C7 18.1 6.6 18.5 6 18.5H5C4.4 18.5 4 18.1 4 17.5V13.5ZM20 13.5H18C17.4 13.5 17 13.9 17 14.5V17.5C17 18.1 17.4 18.5 18 18.5H19C19.6 18.5 20 18.1 20 17.5V13.5Z" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" /></svg>
               <div class="copy">
                 <h3>Support for your team</h3>
-                <p>A dedicated account manager and 24/7 support, so your team is never stuck.</p>
+                <p>A dedicated account manager and 24/7 support from a real human, so your team is never stuck.</p>
               </div>
             </article>
           </div>
@@ -158,15 +163,16 @@
             <h2 class="h2"><span class="h2-line">Take your content to the <span class="hl"><span class="hl-text">next level</span><span class="hl-caret" aria-hidden="true"><svg class="hl-flag" width="14" height="14"><use href="#i-flag" /></svg></span></span></span></h2>
             <p class="sec-lead">The features teams add most often to make their editor, and their product, stand out.</p>
           </div>
+          <!-- The quotes break where they do on the homepage (see home.html). -->
           <div class="stories">
             <article class="story">
               <div class="story-top">
                 <p class="result"><strong class="result-num" data-count="260" data-suffix="+ hours">260+ hours</strong><span>saved in customer support every year</span></p>
                 <hr />
-                <blockquote>“Allowing our customers to copy and paste from Word has been the biggest lifesaver. After we enabled it, we went from one or two support tickets per day for this issue to zero.”</blockquote>
+                <blockquote>“Allowing our customers to copy and<br />paste from Word has been the<br />biggest lifesaver. After we enabled<br />it, we went from one or two support<br />tickets per day for this issue to zero.”</blockquote>
               </div>
               <div class="story-foot">
-                <p class="author"><span class="avatar" aria-hidden="true">TW</span><span class="who"><strong>Thomas Wong</strong><span>Product Manager, 360Factor Consulting / Oasis LMS</span></span></p>
+                <p class="author"><span class="avatar" aria-hidden="true">TW</span><span class="who"><strong>Thomas Wong</strong><span>Product Manager, 360Factor Consulting, Oasis LMS</span></span></p>
                 <p class="story-link"><a class="link link--sm" href="#contact-form">Talk to sales<svg width="16" height="16"><use href="#i-arrow" /></svg></a><img src="/assets/logo-oasis-lms.svg" width="113" height="22" alt="Oasis LMS" /></p>
               </div>
             </article>
@@ -174,10 +180,10 @@
               <div class="story-top">
                 <p class="result"><strong class="result-num" data-count="40" data-prefix="$" data-suffix="K">$40K</strong><span>saved a year by switching to TinyMCE</span></p>
                 <hr />
-                <blockquote>“At first it seemed counterintuitive, but in the end we actually saved money by switching to TinyMCE’s premium full-featured editor.”</blockquote>
+                <blockquote>“At first it seemed counterintuitive,<br />but in the end we actually saved<br />money by switching to TinyMCE’s<br />premium full-featured editor.”</blockquote>
               </div>
               <div class="story-foot">
-                <p class="author"><span class="avatar" aria-hidden="true">SS</span><span class="who"><strong>Simon Steele</strong><span>Chief Executive Officer and Co-founder, MinuteMe</span></span></p>
+                <p class="author"><img class="avatar" src="/assets/avatars/simon-steele.png" width="40" height="40" alt="" /><span class="who"><strong>Simon Steele</strong><span>Chief Executive Officer and Co-founder, MinuteMe</span></span></p>
                 <p class="story-link"><a class="link link--sm" href="#contact-form">Talk to sales<svg width="16" height="16"><use href="#i-arrow" /></svg></a><img src="/assets/logo-minuteme.svg" width="127" height="22" alt="MinuteMe" /></p>
               </div>
             </article>
@@ -185,10 +191,10 @@
               <div class="story-top">
                 <p class="result"><strong class="result-num" data-count="90" data-suffix="%">90%</strong><span>reduction in creation time</span></p>
                 <hr />
-                <blockquote>“One of my favorite things about Tiny is that they respond wicked fast. And I promise you, we’re not spending a million dollars a year to get that level of attention.”</blockquote>
+                <blockquote>“One of my favorite things about<br />Tiny is that they respond wicked<br />fast. And I promise you, we’re not<br />spending a million dollars a year to<br />get that level of attention.”</blockquote>
               </div>
               <div class="story-foot">
-                <p class="author"><span class="avatar" aria-hidden="true">JW</span><span class="who"><strong>Justin Witz</strong><span>CTO and Co-Founder, Catapult</span></span></p>
+                <p class="author"><img class="avatar" src="/assets/avatars/justin-witz.png" width="40" height="40" alt="" /><span class="who"><strong>Justin Witz</strong><span>CTO and Co-Founder, Catapult</span></span></p>
                 <p class="story-link"><a class="link link--sm" href="#contact-form">Talk to sales<svg width="16" height="16"><use href="#i-arrow" /></svg></a><img class="logo-raster" src="/assets/logo-catapult@4x.png" width="107" height="22" alt="Catapult" /></p>
               </div>
             </article>

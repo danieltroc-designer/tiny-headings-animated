@@ -10,7 +10,7 @@ import { $, $$, reduceMotion, fit, typeHeading, countUp, once } from './common.j
    checks and confirmation, the FAQ accordion, typed section headings, counters and hover
    details. The scaled frame and the sticky navigation come from common.js. */
 
-/* ---------- Headline: the selection is dragged across "sales team" ---------- */
+/* ---------- Headline: the selection is dragged across "a real human" ---------- */
 
 const sweepHeadline = () => {
   const sel = $('#c-sel');

@@ -14,7 +14,7 @@
 
 .c-hero {
   --bleed: var(--tint);
-  padding: 80px 120px 112px;
+  padding: 80px 120px;
   display: flex;
   align-items: flex-start;
   gap: 64px;
@@ -26,7 +26,7 @@
 .c-intro {
   flex: none;
   width: 556px;
-  height: 694px;
+  height: 612px;
   display: flex;
   flex-direction: column;
   justify-content: space-between;
@@ -57,7 +57,7 @@
   gap: 5px;
 }
 
-/* "sales team" sits in a text selection. --sel is how far the selection has been dragged, in
+/* "a real human" sits in a text selection. --sel is how far the selection has been dragged, in
    pixels from its left edge; without JavaScript it is simply complete. */
 .c-sel {
   --sel: 9999px;
@@ -79,6 +79,8 @@
 .c-sel-text {
   position: relative;
   display: block;
+  /* Browsers trim the letter-spacing after the last letter and Figma does not: 64 px x 2.5%. */
+  padding-right: 0.025em;
   /* Letters turn cobalt as the selection passes over them. */
   background: linear-gradient(90deg, var(--cobalt) calc(var(--sel) - 18px), var(--ink) calc(var(--sel) - 18px));
   -webkit-background-clip: text;
@@ -108,7 +110,6 @@
 }
 
 .c-lead {
-  width: 440px;
   font-size: 18px;
   line-height: 28px;
   color: var(--muted);
@@ -131,7 +132,7 @@
 .c-ask-list {
   display: flex;
   flex-direction: column;
-  gap: 10px;
+  gap: 12px;
 }
 
 .c-ask-list li {
@@ -148,15 +149,29 @@
   color: var(--cobalt);
 }
 
-.c-badges {
-  height: 60px;
+/* "Trusted by": eight customer logos, two rows of four, left-aligned in 139 px cells. */
+.c-trusted {
+  padding-top: 8px;
   display: flex;
-  align-items: center;
-  gap: 24px;
+  flex-direction: column;
+  gap: 12px;
 }
 
-.c-badges img {
+.c-logos {
+  display: grid;
+  grid-template-columns: repeat(4, 139px);
+  grid-template-rows: 49px 50px;
+  row-gap: 12px;
+  align-items: center;
+}
+
+/* The logo files are navy. The mask keeps their shape and the background gives the grey. */
+.c-logo {
   display: block;
+  background: var(--muted);
+  opacity: 0.82;
+  -webkit-mask: var(--logo) left center / contain no-repeat;
+  mask: var(--logo) left center / contain no-repeat;
 }
 
 /* ---------- Form ---------- */
@@ -165,7 +180,7 @@
   position: relative;
   flex: none;
   width: 580px;
-  min-height: 694px;
+  min-height: 612px;
   padding: 40px;
   display: flex;
   flex-direction: column;
@@ -180,13 +195,6 @@
   display: flex;
   flex-direction: column;
   gap: 20px;
-}
-
-.form-head {
-  padding-bottom: 4px;
-  display: flex;
-  flex-direction: column;
-  gap: 6px;
 }
 
 .form-title {

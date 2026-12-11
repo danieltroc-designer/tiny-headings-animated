@@ -642,16 +642,9 @@
 
 .sec-lead {
   width: 720px;
-  font-size: 20px;
-  line-height: 30px;
-  text-align: center;
-  color: var(--muted);
-}
-
-/* The homepage leads are 18/28 in a darker grey. The Contact Sales page keeps the style above. */
-body:not(.contact) .sec-lead {
   font-size: 18px;
   line-height: 28px;
+  text-align: center;
   color: var(--ink-1);
 }
 
@@ -800,7 +793,8 @@ body:not(.contact) .lead {
 
 /* ---------- Why TinyMCE: three rows of cards, then one button ---------- */
 
-#why {
+/* The homepage's Why section only: the Contact Sales page has its own #why. */
+body:not(.contact) #why {
   padding-bottom: 96px;
 }
 
@@ -1383,8 +1377,8 @@ body:not(.contact) .lead {
   color: var(--ink);
 }
 
-/* The homepage quotes carry their own line breaks (see home.html). */
-body:not(.contact) .story blockquote {
+/* The quotes carry their own line breaks (see home.html). */
+.story blockquote {
   white-space: nowrap;
 }
 
@@ -1419,11 +1413,8 @@ img.avatar {
   object-fit: cover;
 }
 
-body:not(.contact) .who {
-  align-self: stretch;
-}
-
 .who {
+  align-self: stretch;
   display: flex;
   flex-direction: column;
   font-size: 12px;
@@ -1626,7 +1617,7 @@ body:not(.contact) .who {
   gap: 12px;
 }
 
-body:not(.contact) .footer-group li {
+.footer-group li {
   display: flex;
 }
 
